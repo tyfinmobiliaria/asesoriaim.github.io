@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BioBelle Perú | Cosmética Botánica & Cuidado Personal Natural</title>
+  <meta name="description" content="Cosmética natural peruana formulada con activos botánicos orgánicos. Descubre sérums, cremas hidratantes y aceites esenciales hechos en Perú." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Cosmético) & Plus Jakarta Sans (Moderno y Legible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome para iconografía limpia -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            sage: {
+              light: '#B5C4BC',
+              DEFAULT: '#8DA399',
+              dark: '#6F867B',
+            },
+            olive: {
+              light: '#5B6E5C',
+              DEFAULT: '#3B4A3F',
+              dark: '#28332B',
+            },
+            beige: {
+              light: '#FAF8F4',
+              DEFAULT: '#F6F2EA',
+              dark: '#EAE2D3',
+            },
+            wine: {
+              DEFAULT: '#5E0B1E',
+              light: '#7D132B',
+              blush: '#F9E8EC',
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            'soft': '0 10px 35px -10px rgba(59, 74, 63, 0.08)',
+            'glow': '0 0 25px rgba(141, 163, 153, 0.35)',
+            'wine': '0 8px 24px -6px rgba(94, 11, 30, 0.22)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Estilos personalizados y animaciones temáticas de cosmética y belleza */
+    :root {
+      --ease-silky: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #FAF8F4;
+      color: #3B4A3F;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .font-editorial {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Glassmorphism de navegación */
+    .glass-nav {
+      background: rgba(250, 248, 244, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(141, 163, 153, 0.22);
+    }
+
+    /* Efecto shimmer / brillo sedoso en botones principales */
+    .btn-shimmer {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.35s var(--ease-silky), box-shadow 0.35s var(--ease-silky), background-color 0.3s ease;
+    }
+    .btn-shimmer::after {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -75%;
+      width: 50%;
+      height: 200%;
+      background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.32) 50%,
+        rgba(255, 255, 255, 0) 100%
+      );
+      transform: rotate(25deg);
+      transition: left 0.75s var(--ease-silky);
+      pointer-events: none;
+    }
+    .btn-shimmer:hover::after {
+      left: 135%;
+    }
+    .btn-shimmer:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Partículas flotantes de sérum / gotas botánicas y destellos */
+    @keyframes floatSerum {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translateY(-22px) translateX(8px) scale(1.06);
+        opacity: 0.8;
+      }
+    }
+
+    @keyframes twinkleSparkle {
+      0%, 100% {
+        transform: scale(0.85) rotate(0deg);
+        opacity: 0.35;
+      }
+      50% {
+        transform: scale(1.2) rotate(18deg);
+        opacity: 0.95;
+      }
+    }
+
+    .serum-droplet {
+      position: absolute;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(141, 163, 153, 0.28) 65%, rgba(141, 163, 153, 0.05));
+      box-shadow: inset 0 0 10px rgba(255,255,255,0.8), 0 8px 20px rgba(59, 74, 63, 0.08);
+      backdrop-filter: blur(2px);
+      animation: floatSerum 7s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .sparkle-star {
+      animation: twinkleSparkle 4s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    /* Animaciones al hacer scroll (IntersectionObserver) */
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.85s var(--ease-silky), transform 0.85s var(--ease-silky);
+    }
+    .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hover sedoso en tarjetas de producto */
+    .product-card {
+      transition: transform 0.45s var(--ease-silky), box-shadow 0.45s var(--ease-silky);
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px -15px rgba(59, 74, 63, 0.14);
+    }
+    .product-card img {
+      transition: transform 0.7s var(--ease-silky);
+    }
+    .product-card:hover img {
+      transform: scale(1.07);
+    }
+
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F6F2EA;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #8DA399;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #3B4A3F;
+    }
+
+    /* Transiciones de Drawer y Modales */
+    .drawer-backdrop {
+      transition: opacity 0.35s ease;
+    }
+    .drawer-panel {
+      transition: transform 0.45s var(--ease-silky);
+    }
+
+    /* Transición suave al cambiar de vista (SPA) */
+    @keyframes viewFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .spa-view {
+      animation: viewFadeIn 0.5s var(--ease-silky) forwards;
+    }
+
+    /* Estado activo en navegación */
+    .nav-link-active {
+      color: #5E0B1E;
+      font-weight: 700;
+    }
+    .nav-link-active::after {
+      width: 100% !important;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-sage selection:text-white">
+
+  <!-- ==================== NOTIFICACIÓN FLOTANTE (TOAST) ==================== -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[90] flex flex-col gap-2.5 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- ==================== BARRA DE ANUNCIO SUPERIOR ==================== -->
+  <div class="bg-olive text-beige-light text-xs sm:text-sm py-2 px-4 text-center tracking-wide">
+    <span class="inline-flex items-center gap-2 flex-wrap justify-center">
+      <svg class="w-3.5 h-3.5 text-wine-blush inline" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.8 9.2L24 12L14.8 14.8L12 24L9.2 14.8L0 12L9.2 9.2L12 0Z"/>
+      </svg>
+      <span>Envío <strong>GRATIS</strong> a todo el Perú por compras mayores a <strong>S/ 120.00</strong></span>
+      <span class="hidden sm:inline opacity-60">|</span>
+      <span class="hidden sm:inline text-sage-light">Fórmulas botánicas 100% libres de crueldad</span>
+    </span>
+  </div>
+
+  <!-- ==================== NAVEGACIÓN PRINCIPAL (STICKY GLASSMORPHISM) ==================== -->
+  <header class="sticky top-0 z-40 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo SVG Fiel al Monograma Compartido de BioBelle Perú -->
+        <button type="button" onclick="navigateTo('nosotros')" class="flex items-center gap-3 group focus:outline-none text-left" aria-label="BioBelle Perú Nosotros">
+          <div class="w-14 h-14 rounded-2xl bg-wine-blush/90 border border-wine/15 flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300 p-1">
+            <!-- SVG Vectorial Monograma BB Entrelazado con Destellos y Texto Curvado -->
+            <svg viewBox="0 0 220 220" class="w-full h-full overflow-visible" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <!-- Arco inferior izquierdo para el texto curvado BIOBELLE PERÚ -->
+                <path id="logoTextArc" d="M 26,120 A 86,86 0 0,0 112,196" fill="none" />
+              </defs>
+
+              <!-- Destello 4 puntas superior izquierdo -->
+              <path d="M 42,10 C 43,21 45,23 56,24 C 45,25 43,27 42,38 C 41,27 39,25 28,24 C 39,23 41,21 42,10 Z" fill="#5E0B1E" />
+
+              <!-- Destello 4 puntas inferior derecho -->
+              <path d="M 176,178 C 177,189 179,191 190,192 C 179,193 177,195 176,206 C 175,195 173,193 162,192 C 173,191 175,189 176,178 Z" fill="#5E0B1E" />
+
+              <!-- SOMBRA NEGRA DESPLAZADA DEL MONOGRAMA -->
+              <g transform="translate(4, 3)" fill="none" stroke="#111111" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Letra B izquierda (sombra) -->
+                <path d="M 54,38 L 54,142" stroke-width="10" />
+                <path d="M 44,38 L 76,38 C 98,38 106,52 106,66 C 106,80 95,88 78,90 C 101,92 112,104 112,120 C 112,139 95,148 70,148 C 48,148 36,136 33,121" stroke-width="9.5" />
+                <!-- Letra B invertida/reflejada derecha entrelazada (sombra) -->
+                <path d="M 162,76 L 162,178" stroke-width="10" />
+                <path d="M 174,178 L 138,178 C 114,178 104,164 104,149 C 104,134 116,125 134,123 C 109,121 97,108 97,91 C 97,72 115,63 141,63 C 163,63 176,75 180,91" stroke-width="9.5" />
+              </g>
+
+              <!-- MONOGRAMA PRINCIPAL ROJO VINO PROFUNDO (#5E0B1E) -->
+              <g fill="none" stroke="#5E0B1E" stroke-linecap="round" stroke-linejoin="round">
+                <!-- Letra B izquierda -->
+                <path d="M 54,38 L 54,142" stroke-width="10" />
+                <path d="M 44,38 L 76,38 C 98,38 106,52 106,66 C 106,80 95,88 78,90 C 101,92 112,104 112,120 C 112,139 95,148 70,148 C 48,148 36,136 33,121" stroke-width="9.5" />
+                <!-- Letra B invertida/reflejada derecha entrelazada -->
+                <path d="M 162,76 L 162,178" stroke-width="10" />
+                <path d="M 174,178 L 138,178 C 114,178 104,164 104,149 C 104,134 116,125 134,123 C 109,121 97,108 97,91 C 97,72 115,63 141,63 C 163,63 176,75 180,91" stroke-width="9.5" />
+              </g>
+
+              <!-- Texto curvado BIOBELLE PERÚ en la curva inferior izquierda -->
+              <text fill="#1A1A1A" font-family="'Plus Jakarta Sans', sans-serif" font-size="13.5" font-weight="600" letter-spacing="3.2">
+                <textPath href="#logoTextArc" startOffset="4%">BIOBELLE PERÚ</textPath>
+              </text>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-editorial text-2xl sm:text-[26px] font-bold tracking-tight text-olive leading-none">
+              BioBelle <span class="text-wine">Perú</span>
+            </span>
+            <span class="text-[11px] uppercase tracking-[0.2em] text-sage-dark font-medium mt-0.5">
+              Cosmética Botánica
+            </span>
+          </div>
+        </button>
+
+        <!-- Enlaces de Navegación Escritorio (Vistas Independientes) -->
+        <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-olive">
+          <button type="button" onclick="navigateTo('nosotros')" data-nav="nosotros" class="nav-link nav-link-active hover:text-wine transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-wine hover:after:w-full after:transition-all">
+            Nosotros
+          </button>
+          <button type="button" onclick="navigateTo('tienda')" data-nav="tienda" class="nav-link hover:text-wine transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-wine hover:after:w-full after:transition-all">
+            Productos
+          </button>
+          <button type="button" onclick="navigateTo('ingredientes')" data-nav="ingredientes" class="nav-link hover:text-wine transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-wine hover:after:w-full after:transition-all">
+            Ingredientes
+          </button>
+          <button type="button" onclick="navigateTo('contacto')" data-nav="contacto" class="nav-link hover:text-wine transition-colors py-1 relative after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-0.5 after:bg-wine hover:after:w-full after:transition-all">
+            Contacto
+          </button>
+          <button type="button" onclick="openTrackingModal()" class="hover:text-wine transition-colors py-1 flex items-center gap-1.5 text-olive/85">
+            <i class="fa-solid fa-truck-fast text-xs text-sage-dark"></i>
+            <span>Seguimiento</span>
+          </button>
+        </nav>
+
+        <!-- Acciones: Carrito y Menú Móvil -->
+        <div class="flex items-center gap-3">
+          <button onclick="openTrackingModal()" class="lg:hidden p-2.5 rounded-full bg-beige text-olive hover:bg-sage/20 transition-colors" title="Rastrear pedido" aria-label="Rastrear pedido">
+            <i class="fa-solid fa-box-open text-base"></i>
+          </button>
+
+          <button onclick="toggleCart(true)" class="relative flex items-center gap-2.5 bg-olive hover:bg-olive-dark text-white px-4 py-2.5 rounded-full shadow-soft transition-all btn-shimmer" aria-label="Abrir carrito de compras">
+            <i class="fa-solid fa-bag-shopping text-sm text-sage-light"></i>
+            <span class="text-sm font-medium hidden sm:inline">Mi Bolsa</span>
+            <span id="cartBadge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-wine text-white shadow-sm transition-transform duration-300">
+              0
+            </span>
+          </button>
+
+          <!-- Botón Hamburguesa Móvil -->
+          <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="lg:hidden p-2.5 rounded-xl border border-sage/30 text-olive hover:bg-beige transition-colors" aria-label="Menú">
+            <i class="fa-solid fa-bars text-lg"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-beige-light border-t border-sage/20 px-6 py-5 space-y-3 shadow-lg">
+      <button type="button" onclick="navigateTo('nosotros'); toggleMobileMenu();" data-nav-mobile="nosotros" class="mobile-nav-link block w-full text-left py-2 text-base font-bold text-wine">Nosotros</button>
+      <button type="button" onclick="navigateTo('tienda'); toggleMobileMenu();" data-nav-mobile="tienda" class="mobile-nav-link block w-full text-left py-2 text-base font-medium text-olive hover:text-wine">Productos</button>
+      <button type="button" onclick="navigateTo('ingredientes'); toggleMobileMenu();" data-nav-mobile="ingredientes" class="mobile-nav-link block w-full text-left py-2 text-base font-medium text-olive hover:text-wine">Ingredientes</button>
+      <button type="button" onclick="navigateTo('contacto'); toggleMobileMenu();" data-nav-mobile="contacto" class="mobile-nav-link block w-full text-left py-2 text-base font-medium text-olive hover:text-wine">Contacto</button>
+      <button type="button" onclick="toggleMobileMenu(); openTrackingModal();" class="w-full text-left py-2 text-base font-medium text-sage-dark flex items-center gap-2 border-t border-sage/20 pt-3">
+        <i class="fa-solid fa-truck-fast"></i> Consultar Estado de Envío
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VISTA 1: NOSOTROS (PORTADA + HISTORIA Y ESENCIA) ==================== -->
+  <main id="view-nosotros" class="spa-view">
+    <!-- Banner Principal de Bienvenida -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-beige-light via-beige to-[#E6ECE8] pt-10 pb-20 lg:py-24">
+      <!-- Partículas flotantes tipo gotas de sérum y destellos cosméticos -->
+      <div class="serum-droplet w-16 h-16 top-14 left-[8%]" style="animation-delay: 0s;"></div>
+      <div class="serum-droplet w-10 h-10 top-1/3 left-[44%]" style="animation-delay: 1.8s;"></div>
+      <div class="serum-droplet w-24 h-24 bottom-16 left-[18%]" style="animation-delay: 3.1s;"></div>
+      <div class="serum-droplet w-14 h-14 top-20 right-[12%]" style="animation-delay: 2.2s;"></div>
+      <div class="serum-droplet w-20 h-20 bottom-10 right-[38%]" style="animation-delay: 4s;"></div>
+
+      <!-- Destellos SVG estilo logotipo -->
+      <svg class="sparkle-star absolute top-24 left-[36%] w-6 h-6 text-wine/40" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
+      <svg class="sparkle-star absolute bottom-28 right-[8%] w-7 h-7 text-sage-dark/50" style="animation-delay: 1.5s;" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M12 0L14.5 9.5L24 12L14.5 14.5L12 24L9.5 14.5L0 12L9.5 9.5L12 0Z"/>
+      </svg>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          
+          <!-- Columna Izquierda: Copy Editorial -->
+          <div class="lg:col-span-6 space-y-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-sage/30 shadow-sm">
+              <span class="w-2 h-2 rounded-full bg-wine animate-pulse"></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.18em] text-olive">Alta Cosmética Botánica Peruana</span>
+            </div>
+
+            <h1 class="text-4xl sm:text-5xl lg:text-[62px] font-bold text-olive leading-[1.08] tracking-tight">
+              Belleza botánica que <span class="italic font-semibold text-sage-dark">nutre tu piel</span> de forma natural
+            </h1>
+
+            <p class="text-base sm:text-lg text-olive/80 leading-relaxed max-w-xl mx-auto lg:mx-0">
+              Fórmulas limpias elaboradas con extractos puros de la biodiversidad del Perú. Despierta la luminosidad saludable de tu rostro y cuerpo con rituales conscientes y sensoriales.
+            </p>
+
+            <!-- Botones CTA que dirigen a la vista Productos o Ingredientes -->
+            <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+              <button type="button" onclick="navigateTo('tienda')" class="w-full sm:w-auto px-8 py-4 rounded-full bg-olive hover:bg-olive-dark text-white font-semibold text-sm tracking-wide shadow-soft btn-shimmer flex items-center justify-center gap-2.5">
+                <span>Ir a Productos</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+              </button>
+              <button type="button" onclick="navigateTo('ingredientes')" class="w-full sm:w-auto px-7 py-4 rounded-full bg-white/90 hover:bg-white text-olive border border-sage/40 font-semibold text-sm tracking-wide transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-leaf text-sage-dark"></i>
+                <span>Ver ingredientes</span>
+              </button>
+            </div>
+
+            <!-- Badges de Garantía -->
+            <div class="grid grid-cols-3 gap-3 pt-6 border-t border-sage/25 max-w-lg mx-auto lg:mx-0">
+              <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+                <div class="w-9 h-9 rounded-full bg-sage/20 text-olive flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-seedling text-sm"></i>
+                </div>
+                <span class="text-xs font-semibold text-olive leading-tight">100% Natural & Botánico</span>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+                <div class="w-9 h-9 rounded-full bg-wine-blush text-wine flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-heart text-sm"></i>
+                </div>
+                <span class="text-xs font-semibold text-olive leading-tight">Libre de Crueldad</span>
+              </div>
+              <div class="flex flex-col sm:flex-row items-center gap-2 text-center sm:text-left">
+                <div class="w-9 h-9 rounded-full bg-sage/20 text-olive flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-award text-sm"></i>
+                </div>
+                <span class="text-xs font-semibold text-olive leading-tight">Hecho en el Perú</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna Derecha: Composición Visual de Marca -->
+          <div class="lg:col-span-6 relative">
+            <div id="heroParallaxCard" class="relative mx-auto max-w-md lg:max-w-none transition-transform duration-300 ease-out">
+              <div class="relative rounded-[2.5rem] overflow-hidden shadow-2xl border-8 border-white bg-beige aspect-[4/5] sm:aspect-[5/5]">
+                <img
+                  src="https://images.unsplash.com/photo-1620916566398-39f1143ab7be?auto=format&fit=crop&w=1000&q=85"
+                  alt="Cosmética botánica BioBelle Perú con ingredientes naturales"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/800x900/8DA399/FFFFFF?text=BioBelle+Peru'"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-olive-dark/45 via-transparent to-transparent"></div>
+
+                <!-- Etiqueta flotante inferior que lleva a la vista Productos -->
+                <div class="absolute bottom-5 left-5 right-5 bg-white/92 backdrop-blur-md p-4 rounded-2xl shadow-soft flex items-center justify-between gap-4">
+                  <div>
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-wine">Colección Oficial</span>
+                    <h3 class="text-lg font-bold text-olive leading-tight">8 Fórmulas Botánicas Puras</h3>
+                    <p class="text-xs text-olive/70">Rostro, Cuerpo y Aceites Prensados en Frío</p>
+                  </div>
+                  <button type="button" onclick="navigateTo('tienda')" class="px-4 py-2.5 rounded-xl bg-sage hover:bg-olive text-white text-xs font-semibold transition-colors shrink-0 shadow-sm">
+                    Explorar <i class="fa-solid fa-arrow-right ml-1"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Tarjeta Flotante Secundaria -->
+              <div class="hidden sm:flex items-center gap-3.5 absolute -left-8 top-12 bg-white/95 backdrop-blur-md p-3.5 rounded-2xl shadow-xl border border-sage/20 max-w-[235px]">
+                <img
+                  src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=300&q=80"
+                  alt="Textura crema hidratante natural"
+                  class="w-14 h-14 rounded-xl object-cover shrink-0"
+                  onerror="this.src='https://placehold.co/150x150/F6F2EA/3B4A3F?text=Crema'"
+                />
+                <div>
+                  <div class="flex text-amber-400 text-[10px] mb-0.5">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                  </div>
+                  <p class="text-xs font-bold text-olive">98% Piel más hidratada</p>
+                  <p class="text-[11px] text-olive/65">Testado dermatológicamente</p>
+                </div>
+              </div>
+
+              <!-- Insignia Circular Botánica -->
+              <div class="hidden sm:flex flex-col items-center justify-center w-24 h-24 rounded-full bg-wine text-white shadow-wine absolute -right-4 -top-5 rotate-12 border-4 border-beige-light">
+                <span class="text-[10px] uppercase tracking-widest opacity-85">Sin</span>
+                <span class="font-editorial text-lg font-bold leading-none">Parabenos</span>
+                <span class="text-[10px] opacity-85 mt-0.5">& Siliconas</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Nosotros (Historia, Propósito y Valores) -->
+    <section id="nosotros" class="py-20 lg:py-28 bg-white relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          
+          <!-- Imagen Editorial Nosotros -->
+          <div class="lg:col-span-5 reveal-on-scroll">
+            <div class="relative">
+              <div class="rounded-[2rem] overflow-hidden shadow-soft aspect-[4/5] bg-beige">
+                <img
+                  src="https://images.unsplash.com/photo-1556228578-0d85b1a4d571?auto=format&fit=crop&w=900&q=85"
+                  alt="Ingredientes naturales y ritual de cuidado facial BioBelle Perú"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='https://placehold.co/700x850/EAE2D3/3B4A3F?text=Nuestra+Esencia'"
+                />
+              </div>
+              <div class="bg-beige border border-sage/30 rounded-2xl p-6 shadow-soft max-w-xs -mt-12 ml-auto mr-4 relative z-10">
+                <p class="font-editorial italic text-xl text-olive leading-snug">
+                  “Creemos que lo que pones sobre tu piel debe ser tan puro como lo que nutre tu cuerpo.”
+                </p>
+                <p class="text-xs font-bold uppercase tracking-wider text-wine mt-3">— Fundadoras de BioBelle Perú</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Historia y Pilares -->
+          <div class="lg:col-span-7 space-y-6 reveal-on-scroll">
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage-dark">Nuestra Esencia & Propósito</span>
+            <h2 class="text-3xl sm:text-5xl font-bold text-olive leading-tight">
+              Cosmética consciente nacida de la riqueza natural del Perú
+            </h2>
+            <p class="text-olive/80 text-base leading-relaxed">
+              <strong>BioBelle Perú</strong> nació con una misión clara: transformar el cuidado personal diario en un ritual honesto, sostenible y profundamente efectivo. Formulamos cada producto en lotes pequeños combinando ciencia dermatológica suave con superalimentos y aceites botánicos cosechados de manera responsable en nuestra costa, sierra y selva.
+            </p>
+            <p class="text-olive/80 text-base leading-relaxed">
+              Rechazamos los rellenos sintéticos, fragancias agresivas y pruebas en animales. Cada frasco refleja nuestro respeto por tu piel y por la biodiversidad peruana.
+            </p>
+
+            <!-- 3 Pilares -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4">
+              <div class="p-5 rounded-2xl bg-beige-light border border-sage/20 hover:border-sage transition-colors">
+                <div class="w-11 h-11 rounded-xl bg-sage/25 text-olive flex items-center justify-center mb-3.5">
+                  <i class="fa-solid fa-flask text-lg"></i>
+                </div>
+                <h3 class="text-xl font-bold text-olive mb-1">Fórmulas Limpias</h3>
+                <p class="text-xs text-olive/75 leading-relaxed">
+                  Activos vegetales concentrados sin sulfatos, parabenos ni aceites minerales.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-beige-light border border-sage/20 hover:border-sage transition-colors">
+                <div class="w-11 h-11 rounded-xl bg-sage/25 text-olive flex items-center justify-center mb-3.5">
+                  <i class="fa-solid fa-recycle text-lg"></i>
+                </div>
+                <h3 class="text-xl font-bold text-olive mb-1">Envases Eco-Amigables</h3>
+                <p class="text-xs text-olive/75 leading-relaxed">
+                  Frascos de vidrio ámbar reciclable y empaques biodegradables certificados.
+                </p>
+              </div>
+
+              <div class="p-5 rounded-2xl bg-beige-light border border-sage/20 hover:border-sage transition-colors">
+                <div class="w-11 h-11 rounded-xl bg-wine-blush text-wine flex items-center justify-center mb-3.5">
+                  <i class="fa-solid fa-shield-heart text-lg"></i>
+                </div>
+                <h3 class="text-xl font-bold text-olive mb-1">Clínicamente Suave</h3>
+                <p class="text-xs text-olive/75 leading-relaxed">
+                  pH balanceado apto incluso para pieles sensibles, reactivas o deshidratadas.
+                </p>
+              </div>
+            </div>
+
+            <!-- Botón de transición directa a Productos -->
+            <div class="pt-4">
+              <button type="button" onclick="navigateTo('tienda')" class="px-8 py-4 rounded-full bg-wine hover:bg-wine-light text-white font-semibold text-sm tracking-wide shadow-wine btn-shimmer inline-flex items-center gap-2.5">
+                <span>Descubrir Nuestros Productos Naturales</span>
+                <i class="fa-solid fa-bag-shopping text-xs"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== VISTA 2: PRODUCTOS (CATÁLOGO INDEPENDIENTE) ==================== -->
+  <section id="view-tienda" class="spa-view hidden py-14 lg:py-20 bg-beige relative min-h-[75vh]">
+    <!-- Detalles botánicos decorativos laterales -->
+    <svg class="hidden xl:block absolute top-16 right-4 w-48 h-64 text-sage/25 pointer-events-none" viewBox="0 0 120 180" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M90 170 C 70 110, 40 60, 15 10" />
+      <path d="M68 125 C 45 120, 30 105, 38 92 C 52 95, 65 110, 68 125 Z" />
+      <path d="M52 88 C 28 84, 15 68, 22 55 C 36 58, 48 73, 52 88 Z" />
+      <path d="M74 115 C 95 105, 108 88, 100 75 C 86 80, 76 96, 74 115 Z" />
+      <path d="M58 76 C 80 65, 92 48, 84 36 C 70 42, 60 58, 58 76 Z" />
+    </svg>
+    <svg class="hidden xl:block absolute bottom-16 left-4 w-48 h-64 text-sage/25 pointer-events-none" viewBox="0 0 120 180" fill="none" stroke="currentColor" stroke-width="1.3">
+      <path d="M25 170 C 45 115, 75 65, 105 15" />
+      <path d="M46 130 C 25 122, 14 105, 22 92 C 36 96, 45 112, 46 130 Z" />
+      <path d="M64 92 C 42 85, 32 68, 40 55 C 54 60, 62 75, 64 92 Z" />
+      <path d="M52 118 C 75 112, 90 96, 82 82 C 68 86, 56 101, 52 118 Z" />
+    </svg>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <!-- Barra de Filtros y Buscador -->
+      <div class="flex flex-col lg:flex-row items-center justify-between gap-4 mb-8">
+        <div id="categoryFilters" class="flex flex-wrap items-center justify-center gap-2.5">
+          <button onclick="filterCategory('Todos')" data-cat="Todos" class="cat-btn active px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-sage text-white shadow-xs transition-all">
+            Todos
+          </button>
+          <button onclick="filterCategory('Cuidado Facial')" data-cat="Cuidado Facial" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-beige-dark/80 text-olive hover:bg-sage/30 transition-all">
+            Cuidado Facial
+          </button>
+          <button onclick="filterCategory('Cuidado Corporal')" data-cat="Cuidado Corporal" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-beige-dark/80 text-olive hover:bg-sage/30 transition-all">
+            Cuidado Corporal
+          </button>
+          <button onclick="filterCategory('Aceites Naturales')" data-cat="Aceites Naturales" class="cat-btn px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold bg-beige-dark/80 text-olive hover:bg-sage/30 transition-all">
+            Aceites Naturales
+          </button>
+        </div>
+
+        <!-- Buscador Rápido -->
+        <div class="relative w-full lg:w-72">
+          <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-sage-dark text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="handleSearch(this.value)"
+            placeholder="Buscar producto..."
+            class="w-full pl-10 pr-4 py-2.5 rounded-full bg-white border border-sage/35 text-sm text-olive placeholder-olive/45 focus:outline-none focus:border-olive shadow-2xs transition-colors"
+          />
+        </div>
+      </div>
+
+      <!-- Título Editorial de Tienda -->
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <h2 class="text-4xl sm:text-5xl font-bold text-olive tracking-tight">Nuestros Productos Naturales</h2>
+        <p class="text-olive/70 text-sm mt-2">
+          Fórmulas originales BioBelle Perú · Envío gratis a todo el Perú desde S/ 120.00
+        </p>
+      </div>
+
+      <!-- Cuadrícula de los 8 Productos -->
+      <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7">
+        <!-- Renderizado dinámico mediante JS -->
+      </div>
+
+      <!-- Estado Vacío en Búsqueda -->
+      <div id="emptySearchState" class="hidden text-center py-16 bg-white rounded-3xl border border-sage/20">
+        <i class="fa-solid fa-spa text-4xl text-sage mb-3"></i>
+        <h3 class="text-2xl font-bold text-olive">No encontramos productos con ese filtro</h3>
+        <p class="text-sm text-olive/70 mt-1 mb-4">Prueba buscando otro ingrediente o visualiza toda nuestra colección.</p>
+        <button onclick="resetFilters()" class="px-6 py-2.5 rounded-full bg-olive text-white text-sm font-semibold">
+          Ver todos los productos
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISTA 3: INGREDIENTES Y BENEFICIOS ==================== -->
+  <section id="view-ingredientes" class="spa-view hidden py-16 lg:py-24 bg-olive text-beige-light relative overflow-hidden min-h-[75vh]">
+    <!-- Detalle botánico decorativo de fondo -->
+    <div class="absolute -right-24 -top-24 w-96 h-96 rounded-full bg-sage/10 blur-3xl pointer-events-none"></div>
+    <div class="absolute -left-24 -bottom-24 w-96 h-96 rounded-full bg-wine/15 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-14 gap-6">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage-light">Activos Botánicos Puros</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-white mt-2">
+            El poder de la naturaleza en cada gota
+          </h2>
+        </div>
+        <p class="text-beige/80 text-sm sm:text-base max-w-md">
+          Seleccionamos ingredientes prensados en frío para conservar intactas sus vitaminas, antioxidantes y ácidos grasos esenciales.
+        </p>
+      </div>
+
+      <!-- Tarjetas Interactivas de Ingredientes -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        
+        <!-- Ingrediente 1 -->
+        <div class="group bg-olive-dark/60 backdrop-blur-md border border-sage/25 hover:border-sage-light rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-sage/20 text-sage-light flex items-center justify-center text-xl">
+              <i class="fa-solid fa-droplet"></i>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-sage-light">Hidratación Profunda</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Aloe Vera Orgánico</h3>
+          <p class="text-sm text-beige/80 leading-relaxed mb-4">
+            Rico en polisacáridos, enzimas y vitaminas A, C y E. Calma rojeces al instante, acelera la regeneración celular y aporta frescura ligera sin obstruir poros.
+          </p>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-sage-light">
+            <span>Origen: Valles Costeros del Perú</span>
+            <span class="font-semibold">Piel Sensible & Mixta</span>
+          </div>
+        </div>
+
+        <!-- Ingrediente 2 -->
+        <div class="group bg-olive-dark/60 backdrop-blur-md border border-sage/25 hover:border-sage-light rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-wine/40 text-wine-blush flex items-center justify-center text-xl">
+              <i class="fa-solid fa-spa"></i>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-wine/30 text-wine-blush">Regenerador Celular</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Aceite de Rosa Mosqueta</h3>
+          <p class="text-sm text-beige/80 leading-relaxed mb-4">
+            Fuente natural de ácido trans-retinoico y antioxidantes. Atenúa manchas solares, suaviza líneas finas de expresión y devuelve elasticidad a la piel apagada.
+          </p>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-sage-light">
+            <span>Prensado en frío 100% puro</span>
+            <span class="font-semibold">Anti-edad & Luminosidad</span>
+          </div>
+        </div>
+
+        <!-- Ingrediente 3 -->
+        <div class="group bg-olive-dark/60 backdrop-blur-md border border-sage/25 hover:border-sage-light rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-sage/20 text-sage-light flex items-center justify-center text-xl">
+              <i class="fa-solid fa-leaf"></i>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-sage-light">Escudo Antioxidante</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Extracto de Té Verde</h3>
+          <p class="text-sm text-beige/80 leading-relaxed mb-4">
+            Concentrado en polifenoles (EGCG) que neutralizan los radicales libres de la contaminación urbana, equilibran el exceso de sebo y purifican los poros.
+          </p>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-sage-light">
+            <span>Extracto botánico estandarizado</span>
+            <span class="font-semibold">Detox & Control Brillo</span>
+          </div>
+        </div>
+
+        <!-- Ingrediente 4 -->
+        <div class="group bg-olive-dark/60 backdrop-blur-md border border-sage/25 hover:border-sage-light rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-sage/20 text-sage-light flex items-center justify-center text-xl">
+              <i class="fa-solid fa-feather-pointed"></i>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-sage-light">Nutrición Intensa</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Manteca de Karité & Cacao</h3>
+          <p class="text-sm text-beige/80 leading-relaxed mb-4">
+            Crea una barrera protectora transpirable que retiene la humedad hasta por 24 horas. Ideal para reparar zonas resecas del rostro, labios y cuerpo.
+          </p>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-sage-light">
+            <span>Sin refinar · Textura sedosa</span>
+            <span class="font-semibold">Piel Seca & Reparación</span>
+          </div>
+        </div>
+
+        <!-- Ingrediente 5 -->
+        <div class="group bg-olive-dark/60 backdrop-blur-md border border-sage/25 hover:border-sage-light rounded-3xl p-7 transition-all duration-300 hover:-translate-y-1.5">
+          <div class="flex items-center justify-between mb-5">
+            <div class="w-12 h-12 rounded-2xl bg-sage/20 text-sage-light flex items-center justify-center text-xl">
+              <i class="fa-solid fa-sun"></i>
+            </div>
+            <span class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-sage-light">Superalimento Amazónico</span>
+          </div>
+          <h3 class="text-2xl font-bold text-white mb-2">Aceite de Sacha Inchi & Argán</h3>
+          <p class="text-sm text-beige/80 leading-relaxed mb-4">
+            El oro de la Amazonía peruana combinado con Argán. Aporta hasta 48% de Omega 3 que fortalece la barrera lipídica y devuelve brillo sedoso al cabello y rostro.
+          </p>
+          <div class="pt-3 border-t border-white/10 flex items-center justify-between text-xs text-sage-light">
+            <span>Cosecha sostenible San Martín</span>
+            <span class="font-semibold">Rostro & Fibra Capilar</span>
+          </div>
+        </div>
+
+        <!-- Tarjeta CTA Ver Productos -->
+        <div class="bg-gradient-to-br from-sage-dark to-sage rounded-3xl p-7 flex flex-col justify-between text-white shadow-xl">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-semibold mb-4">Fórmulas en Stock</span>
+            <h3 class="text-2xl font-bold text-white mb-2">¿Lista para probar estos activos en tu piel?</h3>
+            <p class="text-sm text-white/90 leading-relaxed">
+              Explora nuestra línea completa de productos formulados con cada uno de estos extractos naturales.
+            </p>
+          </div>
+          <button
+            type="button"
+            onclick="navigateTo('tienda')"
+            class="mt-6 w-full py-3.5 px-5 rounded-2xl bg-white text-olive font-bold text-sm text-center hover:bg-beige transition-colors flex items-center justify-center gap-2 shadow-sm"
+          >
+            <i class="fa-solid fa-bag-shopping text-wine"></i>
+            <span>Ir a la Tienda Botánica</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== VISTA 4: CONTACTO Y REDES SOCIALES ==================== -->
+  <section id="view-contacto" class="spa-view hidden py-16 lg:py-24 bg-beige-light min-h-[75vh]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Información de Contacto y Canales Directos -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-wine">Estamos cerca de ti</span>
+          <h2 class="text-3xl sm:text-5xl font-bold text-olive leading-tight">
+            Conversemos sobre tu cuidado natural
+          </h2>
+          <p class="text-olive/75 text-sm sm:text-base leading-relaxed">
+            ¿Tienes dudas sobre algún ingrediente, envíos a provincia o pedidos mayoristas? Escríbenos directamente o envíanos tu consulta.
+          </p>
+
+          <!-- Botón Destacado WhatsApp -->
+          <a
+            href="https://wa.me/51987654321?text=Hola%20BioBelle%20Per%C3%BA%2C%20tengo%20una%20consulta%20sobre%20sus%20productos%20bot%C3%A1nicos."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex items-center gap-4 p-4 rounded-2xl bg-white border border-sage/30 hover:border-emerald-500 shadow-soft transition-all group"
+          >
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 group-hover:bg-emerald-600 group-hover:text-white flex items-center justify-center text-2xl transition-colors">
+              <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wider">Atención Inmediata</span>
+              <h4 class="text-base font-bold text-olive">WhatsApp BioBelle: +51 987 654 321</h4>
+              <p class="text-xs text-olive/65">Lunes a Sábado · 9:00 a.m. – 7:00 p.m.</p>
+            </div>
+          </a>
+
+          <!-- Acceso rápido a Seguimiento de Pedido -->
+          <button
+            type="button"
+            onclick="openTrackingModal()"
+            class="w-full flex items-center gap-4 p-4 rounded-2xl bg-white border border-sage/30 hover:border-wine shadow-soft transition-all text-left group"
+          >
+            <div class="w-12 h-12 rounded-2xl bg-wine-blush text-wine group-hover:bg-wine group-hover:text-white flex items-center justify-center text-xl transition-colors">
+              <i class="fa-solid fa-truck-fast"></i>
+            </div>
+            <div>
+              <span class="text-xs font-semibold text-wine uppercase tracking-wider">Postventa & Logística</span>
+              <h4 class="text-base font-bold text-olive">Rastrear estado de mi pedido</h4>
+              <p class="text-xs text-olive/65">Consulta con tu código #BB-2026-XXXX</p>
+            </div>
+          </button>
+
+          <!-- Datos adicionales -->
+          <div class="space-y-3 pt-2 text-sm text-olive/80">
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-location-dot text-wine w-5 text-center"></i>
+              <span>Taller Botánico & Studio: Miraflores, Lima – Envíos a todo el Perú</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <i class="fa-solid fa-envelope text-wine w-5 text-center"></i>
+              <span>hola@biobelleperu.pe</span>
+            </div>
+          </div>
+
+          <!-- Redes Sociales -->
+          <div class="pt-2">
+            <p class="text-xs font-bold uppercase tracking-wider text-olive/60 mb-3">Síguenos en nuestra comunidad</p>
+            <div class="flex items-center gap-3">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram BioBelle Perú" class="w-11 h-11 rounded-full bg-white border border-sage/30 flex items-center justify-center text-olive hover:bg-wine hover:text-white hover:border-wine transition-all shadow-sm">
+                <i class="fa-brands fa-instagram text-lg"></i>
+              </a>
+              <a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" aria-label="TikTok BioBelle Perú" class="w-11 h-11 rounded-full bg-white border border-sage/30 flex items-center justify-center text-olive hover:bg-wine hover:text-white hover:border-wine transition-all shadow-sm">
+                <i class="fa-brands fa-tiktok text-lg"></i>
+              </a>
+              <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook BioBelle Perú" class="w-11 h-11 rounded-full bg-white border border-sage/30 flex items-center justify-center text-olive hover:bg-wine hover:text-white hover:border-wine transition-all shadow-sm">
+                <i class="fa-brands fa-facebook-f text-lg"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Formulario Interactivo de Consultas -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-[2rem] p-7 sm:p-10 shadow-soft border border-sage/20">
+            <h3 class="text-2xl sm:text-3xl font-bold text-olive mb-2">Envíanos un mensaje</h3>
+            <p class="text-sm text-olive/70 mb-6">Te responderemos en menos de 2 horas hábiles.</p>
+
+            <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1.5">Nombre completo *</label>
+                  <input type="text" required placeholder="Ej. Camila Mendoza" class="w-full px-4 py-3 rounded-xl bg-beige-light border border-sage/30 text-sm text-olive focus:outline-none focus:border-olive" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1.5">Correo electrónico *</label>
+                  <input type="email" required placeholder="camila@correo.com" class="w-full px-4 py-3 rounded-xl bg-beige-light border border-sage/30 text-sm text-olive focus:outline-none focus:border-olive" />
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1.5">WhatsApp / Teléfono</label>
+                  <input type="tel" placeholder="987 654 321" class="w-full px-4 py-3 rounded-xl bg-beige-light border border-sage/30 text-sm text-olive focus:outline-none focus:border-olive" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1.5">Motivo de consulta</label>
+                  <select class="w-full px-4 py-3 rounded-xl bg-beige-light border border-sage/30 text-sm text-olive focus:outline-none focus:border-olive">
+                    <option>Asesoría sobre tipo de piel</option>
+                    <option>Consulta sobre un pedido</option>
+                    <option>Ingredientes y certificaciones</option>
+                    <option>Distribución / Regalos corporativos</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-olive mb-1.5">Tu mensaje *</label>
+                <textarea rows="4" required placeholder="Cuéntanos cómo podemos ayudarte..." class="w-full px-4 py-3 rounded-xl bg-beige-light border border-sage/30 text-sm text-olive focus:outline-none focus:border-olive resize-none"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-4 rounded-full bg-olive hover:bg-olive-dark text-white font-semibold text-sm tracking-wide shadow-soft btn-shimmer flex items-center justify-center gap-2">
+                <span>Enviar consulta</span>
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+            </form>
+
+            <!-- Confirmación visual tras enviar formulario -->
+            <div id="contactSuccess" class="hidden mt-5 p-5 rounded-2xl bg-sage/20 border border-sage text-olive text-center space-y-2">
+              <div class="w-12 h-12 rounded-full bg-olive text-white flex items-center justify-center mx-auto text-lg">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <h4 class="text-xl font-bold">¡Mensaje recibido con cariño!</h4>
+              <p class="text-xs sm:text-sm text-olive/80">
+                Gracias por escribir a <strong>BioBelle Perú</strong>. Nuestro equipo botánico te contactará muy pronto.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-olive-dark text-beige/80 pt-16 pb-10 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-wine-blush flex items-center justify-center text-wine font-editorial font-bold text-xl">
+              BB
+            </div>
+            <span class="font-editorial text-2xl font-bold text-white">BioBelle Perú</span>
+          </div>
+          <p class="text-xs leading-relaxed text-beige/70">
+            Cosmética botánica peruana formulada con ingredientes puros y sostenibles para realzar tu belleza natural cada día.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Secciones</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><button type="button" onclick="navigateTo('nosotros')" class="hover:text-sage-light transition-colors">Nosotros & Historia</button></li>
+            <li><button type="button" onclick="navigateTo('tienda')" class="hover:text-sage-light transition-colors">Productos Naturales</button></li>
+            <li><button type="button" onclick="navigateTo('ingredientes')" class="hover:text-sage-light transition-colors">Ingredientes Botánicos</button></li>
+            <li><button type="button" onclick="navigateTo('contacto')" class="hover:text-sage-light transition-colors">Contacto & Asesoría</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Atención al Cliente</h4>
+          <ul class="space-y-2.5 text-xs">
+            <li><button type="button" onclick="openTrackingModal()" class="hover:text-sage-light transition-colors">Seguimiento de Pedido</button></li>
+            <li><button type="button" onclick="navigateTo('contacto')" class="hover:text-sage-light transition-colors">Asesoría Personalizada</button></li>
+            <li><span class="text-beige/60">Envíos a Lima y Provincias (24h - 72h)</span></li>
+            <li><span class="text-beige/60">Pagos seguros con Yape, Plin y Tarjetas</span></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Métodos de Pago Aceptados</h4>
+          <div class="flex flex-wrap gap-2 text-xs font-semibold">
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white">VISA</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white">Mastercard</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#742284]/60 text-white">Yape</span>
+            <span class="px-3 py-1.5 rounded-lg bg-[#00D1B2]/30 text-white">Plin</span>
+            <span class="px-3 py-1.5 rounded-lg bg-white/10 text-white">BCP / Interbank</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-beige/55 gap-4">
+        <p>© 2026 BioBelle Perú. Todos los derechos reservados. Cosmética Cruelty-Free.</p>
+        <p>Hecho con amor botánico en el Perú 🇵🇪</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== DRAWER CARRITO DE COMPRAS ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden" aria-hidden="true">
+    <!-- Backdrop -->
+    <div onclick="toggleCart(false)" class="drawer-backdrop fixed inset-0 bg-olive-dark/50 backdrop-blur-xs opacity-0" id="cartBackdrop"></div>
+
+    <!-- Panel Lateral -->
+    <aside id="cartPanel" class="drawer-panel fixed top-0 right-0 h-full w-full max-w-md bg-beige-light shadow-2xl flex flex-col translate-x-full">
+      <!-- Header Carrito -->
+      <div class="p-6 bg-white border-b border-sage/20 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-bag-shopping text-wine text-lg"></i>
+          <h3 class="text-2xl font-bold text-olive">Tu Bolsa Botánica</h3>
+        </div>
+        <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-beige hover:bg-sage/20 text-olive flex items-center justify-center transition-colors" aria-label="Cerrar carrito">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Barra de Progreso Envío Gratis -->
+      <div class="px-6 py-3 bg-sage/15 border-b border-sage/20">
+        <p id="freeShippingText" class="text-xs font-medium text-olive mb-1.5 text-center">
+          ¡Agrega <strong>S/ 120.00</strong> para obtener envío GRATIS!
+        </p>
+        <div class="w-full h-2 bg-white rounded-full overflow-hidden">
+          <div id="freeShippingBar" class="h-full bg-olive transition-all duration-500 rounded-full" style="width: 0%;"></div>
+        </div>
+      </div>
+
+      <!-- Lista de Ítems -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-4">
+        <!-- Ítems dinámicos -->
+      </div>
+
+      <!-- Resumen y Botón Proceder al Pago -->
+      <div id="cartFooter" class="p-6 bg-white border-t border-sage/20 space-y-4">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-olive/75">
+            <span>Subtotal</span>
+            <span id="cartSubtotal" class="font-semibold text-olive">S/ 0.00</span>
+          </div>
+          <div class="flex justify-between text-olive/75">
+            <span>Envío estándar (Perú)</span>
+            <span id="cartShipping" class="font-semibold text-olive">S/ 10.00</span>
+          </div>
+          <div class="flex justify-between text-base font-bold text-olive pt-2 border-t border-sage/20">
+            <span>Total a pagar</span>
+            <span id="cartTotal" class="text-wine text-lg">S/ 0.00</span>
+          </div>
+        </div>
+
+        <button onclick="openCheckoutModal()" class="w-full py-4 rounded-full bg-olive hover:bg-olive-dark text-white font-semibold text-sm tracking-wide shadow-soft btn-shimmer flex items-center justify-center gap-2">
+          <i class="fa-solid fa-lock text-xs text-sage-light"></i>
+          <span>Proceder al Pago Seguro</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MODAL PASARELA DE PAGOS ==================== -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="fixed inset-0 bg-olive-dark/60 backdrop-blur-sm" onclick="closeCheckoutModal()"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative bg-beige-light w-full max-w-4xl rounded-[2rem] shadow-2xl border border-sage/30 overflow-hidden my-8">
+        
+        <!-- Cabecera Segura SSL -->
+        <div class="bg-white px-6 sm:px-8 py-5 border-b border-sage/20 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-emerald-50 text-emerald-700 flex items-center justify-center">
+              <i class="fa-solid fa-shield-halved"></i>
+            </div>
+            <div>
+              <h3 class="text-xl sm:text-2xl font-bold text-olive leading-none">Finalizar Compra Segura</h3>
+              <span class="text-[11px] text-emerald-700 font-semibold">Conexión Encriptada SSL 256-bit · BioBelle Perú</span>
+            </div>
+          </div>
+          <button onclick="closeCheckoutModal()" class="w-9 h-9 rounded-full bg-beige hover:bg-sage/20 text-olive flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12">
+          <!-- Formulario de Envío y Pago (7 cols) -->
+          <form id="checkoutForm" onsubmit="processOrder(event)" class="lg:col-span-7 p-6 sm:p-8 space-y-6 bg-white">
+            
+            <!-- Paso 1: Datos de Envío -->
+            <div>
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-6 h-6 rounded-full bg-olive text-white text-xs font-bold flex items-center justify-center">1</span>
+                <h4 class="text-lg font-bold text-olive">Datos de Envío y Contacto</h4>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-olive mb-1">Nombre y Apellidos *</label>
+                  <input type="text" id="chkName" required placeholder="Ej. Valeria Rojas Paredes" class="w-full px-3.5 py-2.5 rounded-xl bg-beige-light border border-sage/30 text-sm focus:outline-none focus:border-olive" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1">Correo electrónico (para boleta) *</label>
+                  <input type="email" id="chkEmail" required placeholder="valeria@email.com" class="w-full px-3.5 py-2.5 rounded-xl bg-beige-light border border-sage/30 text-sm focus:outline-none focus:border-olive" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1">Celular / WhatsApp *</label>
+                  <input type="tel" id="chkPhone" required placeholder="987 654 321" class="w-full px-3.5 py-2.5 rounded-xl bg-beige-light border border-sage/30 text-sm focus:outline-none focus:border-olive" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1">Departamento / Ciudad *</label>
+                  <select id="chkCity" required class="w-full px-3.5 py-2.5 rounded-xl bg-beige-light border border-sage/30 text-sm focus:outline-none focus:border-olive">
+                    <option value="Lima Metropolitana">Lima Metropolitana</option>
+                    <option value="Chiclayo - Lambayeque">Chiclayo - Lambayeque</option>
+                    <option value="Arequipa">Arequipa</option>
+                    <option value="Trujillo - La Libertad">Trujillo - La Libertad</option>
+                    <option value="Cusco">Cusco</option>
+                    <option value="Piura">Piura</option>
+                    <option value="Otra provincia del Perú">Otra provincia del Perú</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-olive mb-1">Distrito *</label>
+                  <input type="text" id="chkDistrict" required placeholder="Ej. Miraflores / Santa Victoria" class="w-full px-3.5 py-2.5 rounded-xl bg-beige-light border border-sage/30 text-sm focus:outline-none focus:border-olive" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-semibold text-olive mb-1">Dirección exacta y referencia *</label>
+                  <input type="text" id="chkAddress" required placeholder="Av. Larco 450, Dpto 302 (Frente al parque)" class="w-full px-3.5 py-2.5 rounded-xl bg-beige-light border border-sage/30 text-sm focus:outline-none focus:border-olive" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Paso 2: Método de Pago Peruano -->
+            <div class="pt-4 border-t border-sage/20">
+              <div class="flex items-center gap-2.5 mb-4">
+                <span class="w-6 h-6 rounded-full bg-olive text-white text-xs font-bold flex items-center justify-center">2</span>
+                <h4 class="text-lg font-bold text-olive">Método de Pago</h4>
+              </div>
+
+              <!-- Selector de Pestañas de Pago -->
+              <div class="grid grid-cols-3 gap-2.5 mb-4">
+                <button type="button" onclick="selectPaymentMethod('card')" id="payTab-card" class="pay-tab active p-3 rounded-2xl border-2 border-olive bg-beige-light text-center transition-all">
+                  <i class="fa-regular fa-credit-card text-lg text-olive block mb-1"></i>
+                  <span class="text-xs font-bold text-olive block">Tarjeta</span>
+                </button>
+                <button type="button" onclick="selectPaymentMethod('yape')" id="payTab-yape" class="pay-tab p-3 rounded-2xl border border-sage/30 bg-white text-center hover:border-sage transition-all">
+                  <i class="fa-solid fa-qrcode text-lg text-[#742284] block mb-1"></i>
+                  <span class="text-xs font-bold text-olive block">Yape / Plin</span>
+                </button>
+                <button type="button" onclick="selectPaymentMethod('transfer')" id="payTab-transfer" class="pay-tab p-3 rounded-2xl border border-sage/30 bg-white text-center hover:border-sage transition-all">
+                  <i class="fa-solid fa-building-columns text-lg text-sage-dark block mb-1"></i>
+                  <span class="text-xs font-bold text-olive block">Transferencia</span>
+                </button>
+              </div>
+
+              <!-- Panel Pago con Tarjeta -->
+              <div id="payPanel-card" class="p-4 rounded-2xl bg-beige-light border border-sage/25 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-semibold text-olive">Tarjeta de Crédito o Débito</span>
+                  <div class="flex gap-1.5 text-base text-olive/70">
+                    <i class="fa-brands fa-cc-visa"></i>
+                    <i class="fa-brands fa-cc-mastercard"></i>
+                  </div>
+                </div>
+                <div>
+                  <input type="text" id="cardNumber" maxlength="19" oninput="formatCardNumber(this)" placeholder="0000 0000 0000 0000" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm tracking-wider" />
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                  <input type="text" id="cardExpiry" maxlength="5" placeholder="MM/AA" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm" />
+                  <input type="text" id="cardCvv" maxlength="4" placeholder="CVV" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm" />
+                </div>
+              </div>
+
+              <!-- Panel Pago Yape / Plin -->
+              <div id="payPanel-yape" class="hidden p-4 rounded-2xl bg-gradient-to-br from-[#742284]/10 to-[#00D1B2]/10 border border-[#742284]/25 space-y-3">
+                <div class="flex flex-col sm:flex-row items-center gap-4">
+                  <!-- QR SVG Estilizado -->
+                  <div class="w-28 h-28 bg-white p-2 rounded-2xl shadow-sm border border-sage/20 shrink-0 flex flex-col items-center justify-center">
+                    <svg viewBox="0 0 100 100" class="w-full h-full text-olive">
+                      <rect x="8" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                      <rect x="16" y="16" width="10" height="10" fill="#5E0B1E"/>
+                      <rect x="66" y="8" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                      <rect x="74" y="16" width="10" height="10" fill="#5E0B1E"/>
+                      <rect x="8" y="66" width="26" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="6"/>
+                      <rect x="16" y="74" width="10" height="10" fill="#5E0B1E"/>
+                      <path d="M44 12h12v12H44zM44 34h24v12H44zM12 44h22v12H12zM44 56h12v24H44zM66 56h26v12H66zM66 78h14v14H66z" fill="currentColor"/>
+                    </svg>
+                  </div>
+                  <div class="text-center sm:text-left space-y-1">
+                    <div class="flex items-center justify-center sm:justify-start gap-2">
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#742284] text-white text-[11px] font-bold">Yape</span>
+                      <span class="px-2.5 py-0.5 rounded-md bg-[#00B89C] text-white text-[11px] font-bold">Plin</span>
+                    </div>
+                    <p class="text-xs font-bold text-olive">Titular: BioBelle Perú S.A.C.</p>
+                    <p class="text-sm font-extrabold text-wine">Número: 987 654 321</p>
+                    <p class="text-[11px] text-olive/70">Escanea el QR o yapea el monto total e ingresa tu código de aprobación:</p>
+                  </div>
+                </div>
+                <div>
+                  <input type="text" id="yapeCode" placeholder="N° de operación (Ej. 482910)" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sage/30 text-sm" />
+                </div>
+              </div>
+
+              <!-- Panel Pago Transferencia Bancaria -->
+              <div id="payPanel-transfer" class="hidden p-4 rounded-2xl bg-beige-light border border-sage/25 space-y-3 text-xs">
+                <p class="font-semibold text-olive">Transfiere a nuestras cuentas corrientes en Soles:</p>
+                <div class="p-3 rounded-xl bg-white border border-sage/20 flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-olive block">BCP Soles: 194-98234120-0-45</span>
+                    <span class="text-olive/65">CCI: 00219419823412004591</span>
+                  </div>
+                  <button type="button" onclick="copyText('00219419823412004591', 'CCI BCP copiado')" class="px-3 py-1.5 rounded-lg bg-beige hover:bg-sage/20 text-olive font-semibold">
+                    Copiar CCI
+                  </button>
+                </div>
+                <div class="p-3 rounded-xl bg-white border border-sage/20 flex items-center justify-between">
+                  <div>
+                    <span class="font-bold text-olive block">Interbank Soles: 200-3004819283</span>
+                    <span class="text-olive/65">CCI: 00320000300481928334</span>
+                  </div>
+                  <button type="button" onclick="copyText('00320000300481928334', 'CCI Interbank copiado')" class="px-3 py-1.5 rounded-lg bg-beige hover:bg-sage/20 text-olive font-semibold">
+                    Copiar CCI
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" id="confirmPayBtn" class="w-full py-4 rounded-full bg-wine hover:bg-wine-light text-white font-bold text-sm tracking-wide shadow-wine btn-shimmer flex items-center justify-center gap-2">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Confirmar y Pagar Pedido</span>
+            </button>
+          </form>
+
+          <!-- Resumen Lateral del Pedido (5 cols) -->
+          <div class="lg:col-span-5 p-6 sm:p-8 bg-beige flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-sage/20">
+            <div>
+              <h4 class="text-xl font-bold text-olive mb-4">Resumen de tu Ritual</h4>
+              <div id="checkoutItemsList" class="space-y-3 max-h-64 overflow-y-auto pr-1 mb-5">
+                <!-- Ítems dinámicos -->
+              </div>
+            </div>
+
+            <div class="space-y-2.5 pt-4 border-t border-sage/30 text-sm">
+              <div class="flex justify-between text-olive/75">
+                <span>Subtotal productos</span>
+                <span id="chkSubtotal" class="font-semibold text-olive">S/ 0.00</span>
+              </div>
+              <div class="flex justify-between text-olive/75">
+                <span>Envío a domicilio</span>
+                <span id="chkShipping" class="font-semibold text-olive">S/ 10.00</span>
+              </div>
+              <div class="flex justify-between text-lg font-bold text-olive pt-3 border-t border-sage/30">
+                <span>Total Final</span>
+                <span id="chkTotal" class="text-wine text-xl">S/ 0.00</span>
+              </div>
+
+              <div class="mt-4 p-3.5 rounded-2xl bg-white/80 border border-sage/25 flex items-center gap-3">
+                <i class="fa-solid fa-leaf text-sage-dark text-lg"></i>
+                <p class="text-[11px] text-olive/80 leading-snug">
+                  Incluye <strong>muestra gratuita</strong> de nuestro Sérum de Rosa Mosqueta en cada pedido.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL EXPERIENCIA DE POSTCOMPRA (AGRADECIMIENTO + POSTVENTA) ==================== -->
+  <div id="postPurchaseModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="fixed inset-0 bg-olive-dark/70 backdrop-blur-sm"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative bg-beige-light w-full max-w-3xl rounded-[2rem] shadow-2xl border border-sage/30 overflow-hidden my-8">
+        
+        <!-- Banner Superior de Agradecimiento -->
+        <div class="bg-olive text-white px-6 sm:px-10 py-8 text-center relative overflow-hidden">
+          <div class="w-16 h-16 rounded-full bg-white text-wine flex items-center justify-center mx-auto mb-4 text-2xl shadow-lg">
+            <i class="fa-solid fa-sparkles"></i>
+          </div>
+          <span class="text-xs uppercase tracking-[0.2em] text-sage-light font-semibold">¡Gracias por confiar en BioBelle Perú!</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-1">Tu ritual botánico está confirmado</h2>
+          <p class="text-sm text-beige/85 mt-2 max-w-lg mx-auto">
+            Hemos enviado la boleta electrónica y el detalle completo al correo <strong id="confirmedEmail" class="underline">cliente@correo.com</strong>
+          </p>
+
+          <!-- Número de Pedido Copiable -->
+          <div class="mt-5 inline-flex items-center gap-3 bg-olive-dark/80 border border-sage/30 px-5 py-2.5 rounded-full">
+            <span class="text-xs text-sage-light">Código de pedido:</span>
+            <span id="confirmedOrderId" class="font-mono font-bold text-base tracking-wider text-white">#BB-2026-8492</span>
+            <button onclick="copyOrderCode()" class="text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded-full transition-colors" title="Copiar código">
+              <i class="fa-regular fa-copy"></i> Copiar
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-8 space-y-6">
+          <!-- Resumen de Compra y Envío -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-5 rounded-2xl border border-sage/20">
+            <div>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-sage-dark mb-2">Detalle de Entrega</h4>
+              <p id="confirmedCustomer" class="text-sm font-bold text-olive">Cliente</p>
+              <p id="confirmedAddress" class="text-xs text-olive/75 mt-0.5">Dirección</p>
+              <p id="confirmedPaymentMethod" class="text-xs font-semibold text-wine mt-2">Método de pago</p>
+            </div>
+            <div class="border-t md:border-t-0 md:border-l border-sage/20 pt-3 md:pt-0 md:pl-4">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-sage-dark mb-2">Productos Adquiridos</h4>
+              <div id="confirmedItemsList" class="text-xs text-olive/85 space-y-1 max-h-24 overflow-y-auto"></div>
+              <p class="text-sm font-bold text-olive mt-2 pt-2 border-t border-sage/15 flex justify-between">
+                <span>Total Pagado:</span>
+                <span id="confirmedTotal" class="text-wine">S/ 0.00</span>
+              </p>
+            </div>
+          </div>
+
+          <!-- Acción Directa: Consultar Estado de Envío -->
+          <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 rounded-2xl bg-sage/20 border border-sage/30">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-olive text-white flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-truck-fast"></i>
+              </div>
+              <div>
+                <h4 class="text-sm font-bold text-olive">Sigue tu pedido en tiempo real</h4>
+                <p class="text-xs text-olive/75">Revisa el estado de preparación y despacho de tu paquete.</p>
+              </div>
+            </div>
+            <button onclick="openTrackingFromOrder()" class="w-full sm:w-auto px-5 py-2.5 rounded-full bg-olive hover:bg-olive-dark text-white text-xs font-semibold transition-colors shrink-0">
+              Consultar estado de envío
+            </button>
+          </div>
+
+          <!-- Módulo Postventa: Recomendaciones de Uso + Encuesta de Satisfacción -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Consejos de uso -->
+            <div class="bg-white p-5 rounded-2xl border border-sage/20 space-y-2.5">
+              <div class="flex items-center gap-2 text-wine font-bold text-sm">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>Guía de Uso de tu Ritual</span>
+              </div>
+              <ul class="text-xs text-olive/80 space-y-2 leading-relaxed">
+                <li><strong>1. Limpieza suave:</strong> Aplica sobre piel húmeda con masajes circulares ascendentes.</li>
+                <li><strong>2. Sérum concentrado:</strong> Coloca 3 a 4 gotas antes de tu crema hidratante mañana y noche.</li>
+                <li><strong>3. Conservación:</strong> Mantén tus frascos en un lugar fresco lejos de la luz solar directa.</li>
+              </ul>
+              <a
+                href="https://wa.me/51987654321?text=Hola%20BioBelle%20Per%C3%BA%2C%20acabo%20de%20realizar%20un%20pedido%20y%20tengo%20una%20consulta%20sobre%20c%C3%B3mo%20usar%20mis%20productos."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-1.5 text-xs font-bold text-emerald-700 hover:underline pt-1"
+              >
+                <i class="fa-brands fa-whatsapp"></i> ¿Dudas con tu rutina? Escríbenos aquí
+              </a>
+            </div>
+
+            <!-- Widget de Valoración Postcompra -->
+            <div class="bg-white p-5 rounded-2xl border border-sage/20">
+              <h4 class="text-sm font-bold text-olive mb-1">¿Cómo fue tu experiencia de compra?</h4>
+              <p class="text-xs text-olive/70 mb-3">Tu opinión nos ayuda a seguir creando cosmética natural.</p>
+              
+              <div id="starRatingContainer" class="flex items-center gap-1.5 text-xl text-amber-400 mb-3 cursor-pointer">
+                <i onclick="setRating(1)" class="fa-solid fa-star hover:scale-110 transition-transform"></i>
+                <i onclick="setRating(2)" class="fa-solid fa-star hover:scale-110 transition-transform"></i>
+                <i onclick="setRating(3)" class="fa-solid fa-star hover:scale-110 transition-transform"></i>
+                <i onclick="setRating(4)" class="fa-solid fa-star hover:scale-110 transition-transform"></i>
+                <i onclick="setRating(5)" class="fa-solid fa-star hover:scale-110 transition-transform"></i>
+              </div>
+
+              <div id="reviewFormArea" class="space-y-2">
+                <textarea id="reviewComment" rows="2" placeholder="Cuéntanos qué te pareció la tienda..." class="w-full px-3 py-2 rounded-xl bg-beige-light border border-sage/30 text-xs focus:outline-none focus:border-olive resize-none"></textarea>
+                <button onclick="submitReview()" class="w-full py-2 rounded-xl bg-sage hover:bg-olive text-white text-xs font-semibold transition-colors">
+                  Enviar mi valoración
+                </button>
+              </div>
+              <div id="reviewThankYou" class="hidden text-xs font-semibold text-olive bg-sage/20 p-3 rounded-xl text-center">
+                ¡Muchas gracias por tu valoración de <span id="selectedStarsCount">5</span> estrellas! 💚
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center pt-2">
+            <button onclick="closePostPurchaseModal()" class="px-8 py-3 rounded-full border border-olive text-olive hover:bg-olive hover:text-white text-xs font-bold transition-colors">
+              Seguir explorando BioBelle Perú
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL SEGUIMIENTO DE ENVÍO ==================== -->
+  <div id="trackingModal" class="fixed inset-0 z-50 hidden overflow-y-auto">
+    <div class="fixed inset-0 bg-olive-dark/60 backdrop-blur-sm" onclick="closeTrackingModal()"></div>
+    <div class="relative min-h-screen flex items-center justify-center p-4">
+      <div class="relative bg-white w-full max-w-xl rounded-[2rem] shadow-2xl border border-sage/30 p-6 sm:p-8 my-8">
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-wine">Logística BioBelle</span>
+            <h3 class="text-2xl sm:text-3xl font-bold text-olive">Seguimiento de Envío</h3>
+          </div>
+          <button onclick="closeTrackingModal()" class="w-9 h-9 rounded-full bg-beige hover:bg-sage/20 text-olive flex items-center justify-center">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Buscador de código -->
+        <div class="flex gap-2 mb-6">
+          <input
+            type="text"
+            id="trackingInput"
+            value="#BB-2026-8492"
+            placeholder="Ej. #BB-2026-8492"
+            class="flex-1 px-4 py-3 rounded-xl bg-beige-light border border-sage/30 text-sm font-mono font-bold text-olive uppercase focus:outline-none focus:border-olive"
+          />
+          <button onclick="simulateTracking()" class="px-6 py-3 rounded-xl bg-olive hover:bg-olive-dark text-white text-sm font-semibold transition-colors">
+            Rastrear
+          </button>
+        </div>
+
+        <!-- Línea de Tiempo del Pedido -->
+        <div id="trackingResult" class="bg-beige-light rounded-2xl p-5 border border-sage/25 space-y-5">
+          <div class="flex items-center justify-between border-b border-sage/20 pb-3">
+            <div>
+              <span class="text-xs text-olive/65 block">Pedido rastreado:</span>
+              <span id="trackDisplayCode" class="font-mono font-bold text-olive text-base">#BB-2026-8492</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
+              En preparación botánica
+            </span>
+          </div>
+
+          <div class="space-y-4 relative pl-6 before:content-[''] before:absolute before:left-[11px] before:top-2 before:bottom-2 before:w-0.5 before:bg-sage/40">
+            <!-- Paso 1 -->
+            <div class="relative">
+              <span class="w-6 h-6 rounded-full bg-olive text-white text-xs flex items-center justify-center absolute -left-6 top-0.5 shadow-sm">
+                <i class="fa-solid fa-check"></i>
+              </span>
+              <h4 class="text-sm font-bold text-olive">Pedido Confirmado & Pago Verificado</h4>
+              <p class="text-xs text-olive/70">Hemos recibido tu orden y reservado tus productos frescos.</p>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="relative">
+              <span class="w-6 h-6 rounded-full bg-wine text-white text-xs flex items-center justify-center absolute -left-6 top-0.5 animate-pulse shadow-sm">
+                <i class="fa-solid fa-spa"></i>
+              </span>
+              <h4 class="text-sm font-bold text-wine">Preparando tu ritual botánico</h4>
+              <p class="text-xs text-olive/75">Empacando en vidrio ámbar reciclable y añadiendo tu muestra gratis.</p>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="relative opacity-55">
+              <span class="w-6 h-6 rounded-full bg-sage/40 text-olive text-xs flex items-center justify-center absolute -left-6 top-0.5">
+                <i class="fa-solid fa-truck"></i>
+              </span>
+              <h4 class="text-sm font-bold text-olive">En ruta de entrega</h4>
+              <p class="text-xs text-olive/70">Courier eco-amigable en camino a tu dirección.</p>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="relative opacity-55">
+              <span class="w-6 h-6 rounded-full bg-sage/40 text-olive text-xs flex items-center justify-center absolute -left-6 top-0.5">
+                <i class="fa-solid fa-house-heart"></i>
+              </span>
+              <h4 class="text-sm font-bold text-olive">Entregado</h4>
+              <p class="text-xs text-olive/70">¡Listo para disfrutar tu cuidado natural!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== JAVASCRIPT DE LA APLICACIÓN ==================== -->
+  <script>
+    // 1. BASE DE DATOS DE LOS 8 PRODUCTOS OFICIALES DE BIOBELLE PERÚ
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Sacha Inchi & Vitamina E",
+        category: "Cuidado Facial",
+        price: 45.00,
+        volume: "30 ml",
+        ingredient: "Sacha Inchi & Vitamina E",
+        description: "Crema facial nutritiva natural & orgánica, libre de fragancias, rica en Omega 3, 6 y Vitamina E.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-b from-[#EAE7E1] to-[#DCD7CE] flex items-center justify-center relative overflow-hidden p-4">
+            <div class="absolute bottom-0 inset-x-0 h-16 bg-white/60 rounded-t-[100%] blur-xs"></div>
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-xl relative z-10">
+              <path d="M52 24 L148 24 L132 162 L68 162 Z" fill="#FBF9F5" stroke="#E5E0D5" stroke-width="1.5"/>
+              <rect x="52" y="20" width="96" height="8" rx="1" fill="#F2EFE9"/>
+              <rect x="74" y="162" width="52" height="32" rx="4" fill="#EFECE6" stroke="#DFD9CE"/>
+              <path d="M84 42 L84 82 M80 42 L94 42 C103 42 106 48 106 53 C106 58 101 61 94 62 C104 63 108 68 108 74 C108 81 101 84 91 84 C82 84 78 79 76 74" fill="none" stroke="#5E0B1E" stroke-width="4" stroke-linecap="round"/>
+              <path d="M122 56 L122 94 M126 94 L112 94 C103 94 100 88 100 83 C100 78 105 75 112 74 C102 73 98 68 98 62 C98 55 105 52 115 52 C123 52 127 56 128 62" fill="none" stroke="#5E0B1E" stroke-width="4" stroke-linecap="round"/>
+              <path d="M78 34 L79 38 L83 39 L79 40 L78 44 L77 40 L73 39 L77 38 Z" fill="#5E0B1E"/>
+              <path d="M127 93 L128 97 L132 98 L128 99 L127 103 L126 99 L122 98 L126 97 Z" fill="#5E0B1E"/>
+              <text x="100" y="114" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="700" fill="#2C2A29">SACHA INCHI</text>
+              <text x="100" y="123" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="8.2" font-weight="700" fill="#2C2A29">&amp; VITAMINA E</text>
+              <text x="100" y="132" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="5.6" fill="#5C5852">Natural &amp; Orgánico</text>
+              <text x="100" y="147" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="4.6" letter-spacing="0.6" fill="#6E6A63">FRAGRANCE-FREE</text>
+              <text x="100" y="153" text-anchor="middle" font-family="'Plus Jakarta Sans', sans-serif" font-size="4.4" fill="#6E6A63">30 ml / 1.0 fl oz</text>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 2,
+        name: "Aloe Vera Orgánico y exfoliantes",
+        category: "Cuidado Facial",
+        price: 48.00,
+        volume: "50 ml",
+        ingredient: "Aloe Vera Orgánico",
+        description: "Set purificante con tónico de Aloe Vera Orgánico 50 ml y exfoliantes de Matcha Ceremonial y Carbón Activado.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-b from-[#CFCBBF] to-[#E8E5DD] flex items-center justify-center relative overflow-hidden p-3">
+            <div class="absolute bottom-0 inset-x-0 h-14 bg-[#F6F4EF]"></div>
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-lg relative z-10">
+              <g transform="rotate(10 100 55)">
+                <rect x="86" y="10" width="24" height="14" rx="2" fill="#232220"/>
+                <path d="M74 28 L122 28 L128 42 L128 96 C128 101 124 104 119 104 L77 104 C72 104 68 101 68 96 L68 42 Z" fill="#3B2314"/>
+                <rect x="75" y="38" width="46" height="58" rx="8" fill="#F7F2E7"/>
+                <text x="98" y="55" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#5E0B1E">BB</text>
+                <path d="M98 76 L92 62 L96 75 L98 59 L100 75 L104 62 Z" fill="#5B6E5C"/>
+                <text x="98" y="85" text-anchor="middle" font-size="5.5" font-weight="700" fill="#2C2A29">ALOE VERA</text>
+                <text x="98" y="92" text-anchor="middle" font-size="5.2" font-weight="700" fill="#2C2A29">ORGÁNICO</text>
+              </g>
+              <g transform="rotate(-24 102 128)">
+                <rect x="74" y="106" width="56" height="10" rx="2" fill="#1F1E1D"/>
+                <rect x="76" y="116" width="52" height="32" rx="3" fill="#2B2927"/>
+                <text x="102" y="131" text-anchor="middle" font-size="5" fill="#EAE2D3">BIOBELLE PERÚ</text>
+                <text x="102" y="140" text-anchor="middle" font-size="4.3" fill="#B5C4BC">MATCHA CEREMONIAL</text>
+              </g>
+              <g>
+                <rect x="72" y="152" width="58" height="10" rx="2" fill="#1F1E1D"/>
+                <rect x="74" y="162" width="54" height="36" rx="3" fill="#262320"/>
+                <text x="101" y="178" text-anchor="middle" font-size="5" fill="#EAE2D3">BIOBELLE PERÚ</text>
+                <text x="101" y="189" text-anchor="middle" font-size="4.5" fill="#EAE2D3">CARBÓN ACTIVADO</text>
+              </g>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 3,
+        name: "Rosa Mosqueta Prensada en Frío",
+        category: "Aceites Naturales",
+        price: 55.00,
+        volume: "30 ml",
+        ingredient: "Rosa Mosqueta Prensada en Frío",
+        description: "Aceite facial regenerador 100% puro prensado en frío con gotero dosificador de precisión.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-br from-[#D9CFC3] via-[#C6B9AA] to-[#E6DFD6] flex items-center justify-center relative overflow-hidden p-3">
+            <div class="absolute inset-0 opacity-25" style="background: repeating-linear-gradient(125deg, #8B7B6B 0px, #8B7B6B 14px, transparent 14px, transparent 34px);"></div>
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-xl relative z-10">
+              <path d="M56 154 L144 154 L136 168 L112 174 L114 214 L86 214 L88 174 L64 168 Z" fill="#B88758"/>
+              <ellipse cx="100" cy="154" rx="44" ry="5" fill="#CFA072"/>
+              <path d="M94 46 C94 36 106 36 106 46 L107 62 L93 62 Z" fill="#232120"/>
+              <rect x="90" y="61" width="20" height="12" rx="2" fill="#2E2C2A"/>
+              <path d="M82 82 C82 75 90 73 100 73 C110 73 118 75 118 82 L118 148 C118 152 114 154 100 154 C86 154 82 152 82 148 Z" fill="#7D4418"/>
+              <rect x="85" y="92" width="30" height="44" rx="2" fill="#F8F4EC"/>
+              <text x="100" y="114" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#5E0B1E">BB</text>
+              <text x="100" y="125" text-anchor="middle" font-size="4.3" font-weight="700" fill="#2C2A29">Rosa Mosqueta</text>
+              <text x="100" y="131" text-anchor="middle" font-size="4" fill="#6E6A63">30 ml</text>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 4,
+        name: "Extracto de Té Verde",
+        category: "Cuidado Facial",
+        price: 42.00,
+        volume: "120 ml",
+        ingredient: "Extracto de Té Verde",
+        description: "Limpiador facial purificante y antioxidante en gel suave con extracto natural de Té Verde.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-b from-[#F4F3EF] to-[#E6E4DD] flex items-center justify-center relative overflow-hidden p-3">
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-lg relative z-10">
+              <g transform="rotate(6 100 110)">
+                <path d="M54 20 L146 20 L132 165 L68 165 Z" fill="#F3EFE4" stroke="#E4DEC9" stroke-width="1.5"/>
+                <rect x="54" y="16" width="92" height="7" rx="1" fill="#EAE4D3"/>
+                <rect x="74" y="165" width="52" height="28" rx="4" fill="#E8E2D1"/>
+                <text x="100" y="56" text-anchor="middle" font-family="serif" font-size="22" font-weight="bold" fill="#5E0B1E">BB</text>
+                <text x="100" y="66" text-anchor="middle" font-size="4.5" letter-spacing="1.2" fill="#3B4A3F">BIOBELLE PERÚ</text>
+                <path d="M97 82 C92 94 87 104 91 114 C94 121 103 121 107 114 C111 104 104 94 100 82 Z" fill="#DCE4E0" stroke="#B5C4BC" stroke-width="1"/>
+                <circle cx="96" cy="105" r="1.3" fill="#6F867B"/>
+                <circle cx="101" cy="111" r="1.5" fill="#6F867B"/>
+                <circle cx="98" cy="97" r="1" fill="#6F867B"/>
+                <text x="100" y="138" text-anchor="middle" font-size="6.8" font-weight="700" fill="#2C2A29">Extracto de Té Verde</text>
+                <text x="100" y="147" text-anchor="middle" font-size="4.8" fill="#6E6A63">120 ml / 4.6 fl oz</text>
+              </g>
+              <ellipse cx="164" cy="126" rx="14" ry="18" fill="#FFFFFF" opacity="0.9"/>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 5,
+        name: "Agua Floral & Salvia",
+        category: "Cuidado Facial",
+        price: 38.00,
+        volume: "100 ml",
+        ingredient: "Agua Floral & Salvia",
+        description: "Crema-gel hidratante calmante elaborada con agua floral pura y extracto botánico de salvia.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-b from-[#EAD9CE] to-[#DFC8BA] flex items-center justify-center relative overflow-hidden p-3">
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-lg relative z-10">
+              <path d="M35 32 C65 44 92 64 114 82 C121 88 116 95 108 91 C82 78 58 64 35 54 Z" fill="#E3B9A4"/>
+              <path d="M55 24 C84 30 112 36 136 38 C144 39 144 48 135 49 C108 51 82 47 55 44 Z" fill="#DDA992"/>
+              <path d="M111 85 C116 83 122 87 120 93 C117 97 111 94 111 85 Z" fill="#FFFFFF"/>
+              <rect x="64" y="102" width="72" height="10" rx="3" fill="#F4F2EE" stroke="#DCD8D0"/>
+              <rect x="60" y="112" width="80" height="44" rx="7" fill="#FAF7F5" stroke="#E2DDD5" stroke-width="1.5"/>
+              <rect x="60" y="148" width="80" height="8" rx="3" fill="#DCD7CE"/>
+              <text x="100" y="135" text-anchor="middle" font-family="serif" font-size="19" font-weight="bold" fill="#5E0B1E">BB</text>
+              <text x="100" y="143" text-anchor="middle" font-size="4" letter-spacing="1" fill="#3B4A3F">BIOBELLE PERÚ</text>
+              <path d="M35 162 C68 156 132 156 165 166 L165 190 C125 184 75 184 35 188 Z" fill="#DFAD96"/>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 6,
+        name: "Manteca de Karité & Cacao Peruano",
+        category: "Cuidado Corporal",
+        price: 52.00,
+        volume: "200 ml",
+        ingredient: "Manteca de Karité & Cacao Peruano",
+        description: "Exfoliante y manteca corporal nutritiva con manteca de karité orgánica y cacao fino peruano.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-br from-[#D6C3B3] via-[#C3AA96] to-[#E3D5C8] flex items-center justify-center relative overflow-hidden p-3">
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-xl relative z-10">
+              <ellipse cx="64" cy="96" rx="34" ry="26" fill="#F4EFE6" stroke="#E0D8CA" stroke-width="2"/>
+              <text x="64" y="100" text-anchor="middle" font-family="serif" font-size="14" font-weight="bold" fill="#5E0B1E">BB</text>
+              <ellipse cx="122" cy="144" rx="42" ry="30" fill="#EAE3D8" stroke="#D5CCC0" stroke-width="2"/>
+              <ellipse cx="122" cy="116" rx="40" ry="24" fill="#F9F6F0" stroke="#DCD5C9" stroke-width="2"/>
+              <ellipse cx="122" cy="116" rx="33" ry="19" fill="#DFC9A6"/>
+              <circle cx="114" cy="113" r="1.5" fill="#FBF7EE"/>
+              <circle cx="126" cy="118" r="1.8" fill="#FBF7EE"/>
+              <circle cx="132" cy="111" r="1.4" fill="#FBF7EE"/>
+              <circle cx="118" cy="122" r="1.6" fill="#FBF7EE"/>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 7,
+        name: "Aceite de Argán & Sacha Inchi",
+        category: "Aceites Naturales",
+        price: 58.00,
+        volume: "50 ml",
+        ingredient: "Aceite de Argán & Sacha Inchi",
+        description: "Óleo botánico reparador multifunción para rostro y cabello con Argán puro y Sacha Inchi amazónico.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-b from-[#EFECE6] to-[#DFD7C8] flex items-center justify-center relative overflow-hidden p-3">
+            <div class="absolute bottom-0 inset-x-0 h-12 bg-[#D2C2A8]"></div>
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-lg relative z-10">
+              <rect x="34" y="64" width="32" height="106" rx="5" fill="#DCE3E0" opacity="0.75"/>
+              <rect x="43" y="48" width="14" height="16" fill="#B8C2BE"/>
+              <rect x="88" y="24" width="24" height="24" rx="3" fill="#F3F1ED" stroke="#E2DFD9"/>
+              <path d="M72 64 C72 52 82 48 100 48 C118 48 128 52 128 64 L128 166 C128 172 122 174 100 174 C78 174 72 172 72 166 Z" fill="#F9F8F6" stroke="#E6E3DD" stroke-width="1.5"/>
+              <text x="100" y="114" text-anchor="middle" font-family="serif" font-size="28" font-weight="bold" fill="#5E0B1E">BB</text>
+              <text x="100" y="126" text-anchor="middle" font-size="5" letter-spacing="1.4" fill="#3B4A3F">BIOBELLE PERÚ</text>
+              <path d="M148 128 L166 128 L162 168 L152 168 Z" fill="#FFFFFF"/>
+              <path d="M153 128 C149 112 152 98 156 92 C157 104 156 116 156 128 Z" fill="#5B6E5C"/>
+              <path d="M160 128 C164 114 168 102 165 95 C161 106 159 117 159 128 Z" fill="#6F867B"/>
+            </svg>
+          </div>
+        `
+      },
+      {
+        id: 8,
+        name: "Café Orgánico & Aceite de Oliva",
+        category: "Cuidado Corporal",
+        price: 35.00,
+        volume: "180 g",
+        ingredient: "Café Orgánico & Aceite de Oliva",
+        description: "Exfoliante corporal revitalizante con granos de café orgánico peruano y aceite de oliva extra virgen.",
+        renderArt: () => `
+          <div class="w-full h-full bg-gradient-to-b from-[#EDE6E3] to-[#DFD9D7] flex items-center justify-center relative overflow-hidden p-3">
+            <svg viewBox="0 0 200 220" class="w-44 h-48 drop-shadow-lg relative z-10">
+              <rect x="26" y="132" width="148" height="54" rx="4" fill="#F6F7F8" stroke="#E0E2E5"/>
+              <text x="58" y="164" text-anchor="middle" font-family="serif" font-size="18" font-weight="bold" fill="#5E0B1E">BB</text>
+              <path d="M98 32 L162 32 L152 172 L108 172 Z" fill="#FBFBFB" stroke="#E3E5E8" stroke-width="1.5"/>
+              <rect x="98" y="28" width="64" height="6" rx="1" fill="#ECEEF0"/>
+              <rect x="118" y="172" width="24" height="16" rx="2" fill="#E8EAED"/>
+              <text x="130" y="66" text-anchor="middle" font-family="serif" font-size="20" font-weight="bold" fill="#5E0B1E">BB</text>
+              <text x="130" y="75" text-anchor="middle" font-size="4" letter-spacing="1" fill="#3B4A3F">BIOBELLE PERÚ</text>
+              <text x="130" y="134" text-anchor="middle" font-size="7.5" letter-spacing="1.8" font-weight="600" fill="#2C2A29" transform="rotate(-90 130 134)">BIOBELLE PERÚ</text>
+            </svg>
+          </div>
+        `
+      }
+    ];
+
+    // 2. ESTADO GLOBAL DE LA APLICACIÓN
+    let cart = JSON.parse(localStorage.getItem('biobelle_cart')) || [];
+    let currentView = 'nosotros';
+    let currentCategory = 'Todos';
+    let searchQuery = '';
+    let selectedPayment = 'card';
+    let lastGeneratedOrder = {
+      id: '#BB-2026-8492',
+      customer: 'Cliente BioBelle',
+      email: 'cliente@biobelleperu.pe',
+      address: 'Lima, Perú',
+      paymentMethod: 'Tarjeta de Crédito/Débito',
+      items: [],
+      total: 0
+    };
+
+    const FREE_SHIPPING_THRESHOLD = 120;
+    const STANDARD_SHIPPING = 10;
+
+    // 3. INICIALIZACIÓN AL CARGAR EL DOM
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+      updateCartUI();
+      initScrollAnimations();
+      initHeroParallax();
+      navigateTo('nosotros', false);
+    });
+
+    // 3B. NAVEGACIÓN POR VISTAS INDEPENDIENTES (SPA)
+    function navigateTo(viewName, smoothScroll = true) {
+      currentView = viewName;
+      const views = ['nosotros', 'tienda', 'ingredientes', 'contacto'];
+
+      views.forEach(v => {
+        const el = document.getElementById(`view-${v}`);
+        if (!el) return;
+        if (v === viewName) {
+          el.classList.remove('hidden');
+          // Reiniciar animación fade-in
+          el.classList.remove('spa-view');
+          void el.offsetWidth;
+          el.classList.add('spa-view');
+        } else {
+          el.classList.add('hidden');
+        }
+      });
+
+      // Actualizar estado activo en enlaces de escritorio
+      document.querySelectorAll('.nav-link').forEach(link => {
+        if (link.dataset.nav === viewName) {
+          link.classList.add('nav-link-active');
+        } else {
+          link.classList.remove('nav-link-active');
+        }
+      });
+
+      // Actualizar estado activo en menú móvil
+      document.querySelectorAll('.mobile-nav-link').forEach(link => {
+        if (link.dataset.navMobile === viewName) {
+          link.classList.add('font-bold', 'text-wine');
+          link.classList.remove('font-medium', 'text-olive');
+        } else {
+          link.classList.remove('font-bold', 'text-wine');
+          link.classList.add('font-medium', 'text-olive');
+        }
+      });
+
+      if (smoothScroll) {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    // 4. RENDERIZADO DEL CATÁLOGO DE LOS 8 PRODUCTOS
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const emptyState = document.getElementById('emptySearchState');
+
+      const filtered = PRODUCTS.filter(product => {
+        const matchesCat = currentCategory === 'Todos' || product.category === currentCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchesQuery = !q ||
+          product.name.toLowerCase().includes(q) ||
+          product.ingredient.toLowerCase().includes(q) ||
+          product.description.toLowerCase().includes(q) ||
+          product.category.toLowerCase().includes(q);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(product => `
+        <article class="product-card bg-white rounded-[1.75rem] overflow-hidden border border-sage/25 flex flex-col justify-between shadow-soft">
+          <div>
+            <!-- Envase del Producto con Icono Hoja Botánica Superior Derecha -->
+            <div class="relative aspect-[4/3.8] bg-beige-light overflow-hidden">
+              <div class="w-full h-full transition-transform duration-700 hover:scale-105">
+                ${product.renderArt()}
+              </div>
+              <span class="absolute top-3 right-3 w-7 h-7 rounded-full bg-white/85 backdrop-blur-xs text-olive-light flex items-center justify-center shadow-2xs" title="Fórmula Botánica Natural">
+                <i class="fa-solid fa-leaf text-xs"></i>
+              </span>
+            </div>
+
+            <!-- Título y Volumen -->
+            <div class="px-5 pt-4 pb-2">
+              <h3 class="font-sans text-[17px] font-bold text-olive leading-snug">
+                ${product.name} <span class="font-normal text-sm text-olive/70">(${product.volume})</span>
+              </h3>
+              <p class="text-xs text-olive/65 mt-1.5 line-clamp-2 leading-relaxed">
+                ${product.description}
+              </p>
+            </div>
+          </div>
+
+          <!-- Precio en Soles y Botón Añadir al Carrito -->
+          <div class="px-5 pb-5 pt-2 flex items-center justify-between gap-2">
+            <span class="text-lg font-extrabold text-olive tracking-tight">S/ ${product.price.toFixed(2)}</span>
+
+            <button
+              onclick="addToCart(${product.id}, this)"
+              class="px-4 py-2 rounded-full bg-olive-light hover:bg-olive text-white text-xs font-semibold transition-all btn-shimmer shadow-xs"
+            >
+              Añadir al Carrito
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 5. FILTROS Y BÚSQUEDA
+    function filterCategory(category) {
+      currentCategory = category;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.dataset.cat === category) {
+          btn.classList.remove('bg-beige-dark/80', 'text-olive');
+          btn.classList.add('bg-sage', 'text-white');
+        } else {
+          btn.classList.remove('bg-sage', 'text-white');
+          btn.classList.add('bg-beige-dark/80', 'text-olive');
+        }
+      });
+      renderProducts();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      renderProducts();
+    }
+
+    function resetFilters() {
+      currentCategory = 'Todos';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      filterCategory('Todos');
+    }
+
+    // 6. LÓGICA DEL CARRITO DE COMPRAS
+    function addToCart(productId, btnElement = null) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        cart.push({
+          id: product.id,
+          name: product.name,
+          category: product.category,
+          price: product.price,
+          volume: product.volume,
+          quantity: 1
+        });
+      }
+
+      saveCart();
+      updateCartUI();
+
+      // Feedback animado en el botón si existe
+      if (btnElement) {
+        const originalHTML = btnElement.innerHTML;
+        btnElement.classList.remove('bg-olive-light');
+        btnElement.classList.add('bg-wine');
+        btnElement.innerHTML = `<i class="fa-solid fa-check mr-1"></i>¡Añadido!`;
+        setTimeout(() => {
+          btnElement.classList.remove('bg-wine');
+          btnElement.classList.add('bg-olive-light');
+          btnElement.innerHTML = originalHTML;
+        }, 900);
+      }
+
+      // Animar badge del carrito
+      const badge = document.getElementById('cartBadge');
+      badge.classList.add('scale-125');
+      setTimeout(() => badge.classList.remove('scale-125'), 300);
+
+      showToast(`<strong>${product.name}</strong> se agregó a tu bolsa.`);
+    }
+
+    function updateQuantity(productId, delta) {
+      const idx = cart.findIndex(item => item.id === productId);
+      if (idx === -1) return;
+
+      cart[idx].quantity += delta;
+      if (cart[idx].quantity <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCart();
+      updateCartUI();
+    }
+
+    function removeFromCart(productId) {
+      cart = cart.filter(item => item.id !== productId);
+      saveCart();
+      updateCartUI();
+    }
+
+    function saveCart() {
+      localStorage.setItem('biobelle_cart', JSON.stringify(cart));
+    }
+
+    function getCartTotals() {
+      const subtotal = cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
+      const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : STANDARD_SHIPPING);
+      const total = subtotal + shipping;
+      const count = cart.reduce((acc, item) => acc + item.quantity, 0);
+      return { subtotal, shipping, total, count };
+    }
+
+    function updateCartUI() {
+      const { subtotal, shipping, total, count } = getCartTotals();
+
+      // Badge contador
+      document.getElementById('cartBadge').textContent = count;
+
+      // Barra de envío gratis
+      const shippingBar = document.getElementById('freeShippingBar');
+      const shippingText = document.getElementById('freeShippingText');
+      const progress = Math.min(100, (subtotal / FREE_SHIPPING_THRESHOLD) * 100);
+      shippingBar.style.width = `${progress}%`;
+
+      if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+        shippingText.innerHTML = `<span class="text-emerald-800 font-bold"><i class="fa-solid fa-circle-check mr-1"></i> ¡Felicidades! Tienes ENVÍO GRATIS a todo el Perú</span>`;
+      } else {
+        const remaining = (FREE_SHIPPING_THRESHOLD - subtotal).toFixed(2);
+        shippingText.innerHTML = `Te faltan <strong>S/ ${remaining}</strong> para obtener <strong>ENVÍO GRATIS</strong>`;
+      }
+
+      // Contenedor de ítems
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        footer.classList.add('hidden');
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12">
+            <div class="w-20 h-20 rounded-full bg-sage/20 text-sage-dark flex items-center justify-center text-3xl mb-4">
+              <i class="fa-solid fa-bag-shopping"></i>
+            </div>
+            <h4 class="text-2xl font-bold text-olive">Tu bolsa está vacía</h4>
+            <p class="text-xs text-olive/70 max-w-xs mt-1 mb-6">
+              Explora nuestros sérums, cremas y aceites botánicos hechos con ingredientes naturales del Perú.
+            </p>
+            <button onclick="toggleCart(false); document.getElementById('tienda').scrollIntoView({behavior:'smooth'});" class="px-6 py-3 rounded-full bg-olive text-white text-xs font-semibold">
+              Descubrir productos
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      container.innerHTML = cart.map(item => `
+        <div class="flex gap-3.5 bg-white p-3.5 rounded-2xl border border-sage/20 shadow-xs">
+          <div class="w-16 h-16 rounded-xl bg-wine-blush/70 border border-wine/15 flex flex-col items-center justify-center shrink-0 text-wine">
+            <span class="font-editorial font-bold text-lg leading-none">BB</span>
+            <span class="text-[9px] font-semibold mt-0.5 text-olive">${item.volume}</span>
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col justify-between">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h5 class="text-sm font-bold text-olive leading-tight truncate">${item.name}</h5>
+                <span class="text-[11px] text-olive/60">${item.volume} · S/ ${item.price.toFixed(2)} c/u</span>
+              </div>
+              <button onclick="removeFromCart(${item.id})" class="text-olive/40 hover:text-wine transition-colors p-1" title="Eliminar">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center bg-beige-light rounded-full border border-sage/30 p-0.5">
+                <button onclick="updateQuantity(${item.id}, -1)" class="w-6 h-6 rounded-full hover:bg-white text-olive text-xs flex items-center justify-center font-bold">-</button>
+                <span class="px-2.5 text-xs font-bold text-olive">${item.quantity}</span>
+                <button onclick="updateQuantity(${item.id}, 1)" class="w-6 h-6 rounded-full hover:bg-white text-olive text-xs flex items-center justify-center font-bold">+</button>
+              </div>
+              <span class="text-sm font-extrabold text-wine">S/ ${(item.price * item.quantity).toFixed(2)}</span>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('cartSubtotal').textContent = `S/ ${subtotal.toFixed(2)}`;
+      document.getElementById('cartShipping').textContent = shipping === 0 ? 'GRATIS' : `S/ ${shipping.toFixed(2)}`;
+      document.getElementById('cartTotal').textContent = `S/ ${total.toFixed(2)}`;
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartBackdrop');
+      const panel = document.getElementById('cartPanel');
+
+      if (open) {
+        drawer.classList.remove('hidden');
+        requestAnimationFrame(() => {
+          backdrop.classList.remove('opacity-0');
+          panel.classList.remove('translate-x-full');
+        });
+      } else {
+        backdrop.classList.add('opacity-0');
+        panel.classList.add('translate-x-full');
+        setTimeout(() => drawer.classList.add('hidden'), 350);
+      }
+    }
+
+    // 7. PASARELA DE PAGOS (CHECKOUT)
+    function openCheckoutModal() {
+      if (cart.length === 0) return;
+      toggleCart(false);
+
+      const { subtotal, shipping, total } = getCartTotals();
+      const list = document.getElementById('checkoutItemsList');
+      list.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-white p-2.5 rounded-xl border border-sage/15">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-lg bg-wine-blush/70 text-wine font-editorial font-bold flex items-center justify-center shrink-0">BB</div>
+            <div class="truncate">
+              <p class="text-xs font-bold text-olive truncate">${item.name}</p>
+              <p class="text-[11px] text-olive/60">Cant: ${item.quantity} × S/ ${item.price.toFixed(2)}</p>
+            </div>
+          </div>
+          <span class="text-xs font-bold text-olive shrink-0">S/ ${(item.price * item.quantity).toFixed(2)}</span>
+        </div>
+      `).join('');
+
+      document.getElementById('chkSubtotal').textContent = `S/ ${subtotal.toFixed(2)}`;
+      document.getElementById('chkShipping').textContent = shipping === 0 ? 'GRATIS' : `S/ ${shipping.toFixed(2)}`;
+      document.getElementById('chkTotal').textContent = `S/ ${total.toFixed(2)}`;
+
+      document.getElementById('checkoutModal').classList.remove('hidden');
+    }
+
+    function closeCheckoutModal() {
+      document.getElementById('checkoutModal').classList.add('hidden');
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPayment = method;
+      ['card', 'yape', 'transfer'].forEach(m => {
+        const tab = document.getElementById(`payTab-${m}`);
+        const panel = document.getElementById(`payPanel-${m}`);
+        if (m === method) {
+          tab.classList.add('border-2', 'border-olive', 'bg-beige-light');
+          tab.classList.remove('border', 'border-sage/30', 'bg-white');
+          panel.classList.remove('hidden');
+        } else {
+          tab.classList.remove('border-2', 'border-olive', 'bg-beige-light');
+          tab.classList.add('border', 'border-sage/30', 'bg-white');
+          panel.classList.add('hidden');
+        }
+      });
+    }
+
+    function formatCardNumber(input) {
+      let v = input.value.replace(/\D/g, '').substring(0, 16);
+      input.value = v.replace(/(.{4})/g, '$1 ').trim();
+    }
+
+    function processOrder(e) {
+      e.preventDefault();
+      const btn = document.getElementById('confirmPayBtn');
+      const originalHTML = btn.innerHTML;
+
+      // Simulación de procesamiento seguro
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i><span>Validando pago seguro...</span>`;
+
+      setTimeout(() => {
+        const name = document.getElementById('chkName').value.trim();
+        const email = document.getElementById('chkEmail').value.trim();
+        const city = document.getElementById('chkCity').value;
+        const district = document.getElementById('chkDistrict').value.trim();
+        const address = document.getElementById('chkAddress').value.trim();
+        const { total } = getCartTotals();
+
+        const randomDigits = Math.floor(1000 + Math.random() * 9000);
+        const orderCode = `#BB-2026-${randomDigits}`;
+
+        const paymentLabels = {
+          card: 'Tarjeta de Crédito / Débito (SSL)',
+          yape: 'Billetera Digital Yape / Plin',
+          transfer: 'Transferencia Bancaria BCP / Interbank'
+        };
+
+        lastGeneratedOrder = {
+          id: orderCode,
+          customer: name,
+          email: email,
+          address: `${address}, ${district} - ${city}`,
+          paymentMethod: paymentLabels[selectedPayment],
+          items: [...cart],
+          total: total
+        };
+
+        // Poblar Pantalla Postcompra
+        document.getElementById('confirmedOrderId').textContent = orderCode;
+        document.getElementById('confirmedEmail').textContent = email;
+        document.getElementById('confirmedCustomer').textContent = name;
+        document.getElementById('confirmedAddress').textContent = lastGeneratedOrder.address;
+        document.getElementById('confirmedPaymentMethod').textContent = `Pagado con: ${lastGeneratedOrder.paymentMethod}`;
+        document.getElementById('confirmedTotal').textContent = `S/ ${total.toFixed(2)}`;
+        document.getElementById('confirmedItemsList').innerHTML = lastGeneratedOrder.items
+          .map(i => `<div>• ${i.quantity}x ${i.name} (S/ ${(i.price * i.quantity).toFixed(2)})</div>`)
+          .join('');
+
+        // Precargar código en modal de seguimiento
+        document.getElementById('trackingInput').value = orderCode;
+        document.getElementById('trackDisplayCode').textContent = orderCode;
+
+        // Vaciar carrito
+        cart = [];
+        saveCart();
+        updateCartUI();
+
+        btn.disabled = false;
+        btn.innerHTML = originalHTML;
+        closeCheckoutModal();
+
+        // Resetear widget de valoración
+        document.getElementById('reviewFormArea').classList.remove('hidden');
+        document.getElementById('reviewThankYou').classList.add('hidden');
+        document.getElementById('reviewComment').value = '';
+
+        // Mostrar pantalla de agradecimiento y postventa
+        document.getElementById('postPurchaseModal').classList.remove('hidden');
+      }, 1200);
+    }
+
+    // 8. EXPERIENCIA POSTCOMPRA Y SEGUIMIENTO
+    function closePostPurchaseModal() {
+      document.getElementById('postPurchaseModal').classList.add('hidden');
+    }
+
+    function copyOrderCode() {
+      copyText(lastGeneratedOrder.id, `Código ${lastGeneratedOrder.id} copiado`);
+    }
+
+    function openTrackingFromOrder() {
+      closePostPurchaseModal();
+      openTrackingModal(lastGeneratedOrder.id);
+    }
+
+    function openTrackingModal(prefillCode = null) {
+      if (prefillCode) {
+        document.getElementById('trackingInput').value = prefillCode;
+        document.getElementById('trackDisplayCode').textContent = prefillCode;
+      }
+      document.getElementById('trackingModal').classList.remove('hidden');
+    }
+
+    function closeTrackingModal() {
+      document.getElementById('trackingModal').classList.add('hidden');
+    }
+
+    function simulateTracking() {
+      const code = document.getElementById('trackingInput').value.trim().toUpperCase() || '#BB-2026-8492';
+      document.getElementById('trackDisplayCode').textContent = code;
+      showToast(`Estado actualizado para el pedido <strong>${code}</strong>`);
+    }
+
+    // Valoración con estrellas postventa
+    let currentRating = 5;
+    function setRating(stars) {
+      currentRating = stars;
+      const starIcons = document.querySelectorAll('#starRatingContainer i');
+      starIcons.forEach((icon, index) => {
+        if (index < stars) {
+          icon.classList.remove('fa-regular', 'text-sage');
+          icon.classList.add('fa-solid', 'text-amber-400');
+        } else {
+          icon.classList.remove('fa-solid', 'text-amber-400');
+          icon.classList.add('fa-regular', 'text-sage');
+        }
+      });
+    }
+
+    function submitReview() {
+      document.getElementById('selectedStarsCount').textContent = currentRating;
+      document.getElementById('reviewFormArea').classList.add('hidden');
+      document.getElementById('reviewThankYou').classList.remove('hidden');
+      showToast('¡Gracias por compartir tu opinión con BioBelle Perú!');
+    }
+
+    // 9. FORMULARIO DE CONTACTO
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      document.getElementById('contactSuccess').classList.remove('hidden');
+      showToast('Consulta enviada correctamente.');
+    }
+
+    // 10. UTILIDADES UI (Menú Móvil, Copiado, Toasts, Parallax y Scroll Reveal)
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+
+    function copyText(text, message) {
+      const tempInput = document.createElement('input');
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      showToast(message);
+    }
+
+    function showToast(htmlMessage) {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto bg-olive-dark text-white px-4 py-3 rounded-2xl shadow-xl border border-sage/30 flex items-center gap-3 text-xs transform translate-y-4 opacity-0 transition-all duration-300';
+      toast.innerHTML = `
+        <span class="w-6 h-6 rounded-full bg-sage/30 text-sage-light flex items-center justify-center shrink-0">
+          <i class="fa-solid fa-leaf text-[11px]"></i>
+        </span>
+        <span class="leading-snug">${htmlMessage}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function initScrollAnimations() {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+    }
+
+    function initHeroParallax() {
+      const card = document.getElementById('heroParallaxCard');
+      if (!card || window.innerWidth < 1024) return;
+
+      window.addEventListener('mousemove', (e) => {
+        const x = (window.innerWidth / 2 - e.pageX) / 45;
+        const y = (window.innerHeight / 2 - e.pageY) / 45;
+        card.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      });
+    }
+  </script>
+</body>
+</html>
